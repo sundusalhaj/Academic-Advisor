@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('career_path_course', function (Blueprint $table) {
+            $table->unsignedInteger('career_path_id');
+            $table->unsignedInteger('course_id');
+            $table->unsignedTinyInteger('relevance_level');
+
+            $table->primary(['career_path_id', 'course_id']);
+            $table->foreign('career_path_id')->references('career_path_id')->on('career_path')->cascadeOnDelete();
+            $table->foreign('course_id')->references('course_id')->on('course')->cascadeOnDelete();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('career_path_course');
+    }
+};
