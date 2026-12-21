@@ -13,9 +13,20 @@ class StudyPlan extends Model
      */
     public const UPDATED_AT = null;
 
+    public const TERM_REGULAR = 'regular';
+
+    public const TERM_SUMMER = 'summer';
+
     protected $table = 'study_plan';
 
     protected $primaryKey = 'plan_id';
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'term' => self::TERM_REGULAR,
+    ];
 
     /**
      * @var list<string>
@@ -23,6 +34,7 @@ class StudyPlan extends Model
     protected $fillable = [
         'user_id',
         'target_semester',
+        'term',
         'total_credit_hours',
     ];
 

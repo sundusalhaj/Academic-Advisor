@@ -57,6 +57,20 @@ class RelationshipsTest extends TestCase
         $this->assertSame(['PHP', 'Databases'], $path->skills->pluck('skill_name')->all());
     }
 
+    public function test_a_study_plan_holds_courses_for_a_term(): void
+    {
+        $profile = StudentProfile::factory()->create();
+        $course = Course::factory()->create(['credit_hours' => 3]);
+
+        $plan = $profile->studyPlans()->create(['target_semester' => 4, 'total_credit_hours' => 3]);
+        $plan->courses()->attach($course);
+        $summer = $profile->studyPlans()->create(['target_semester' => 4, 'term' => 'summer', 'total_credit_hours' => 0]);
+
+        $this->assertSame('regular', $plan->fresh()->term);
+        $this->assertSame('summer', $summer->fresh()->term);
+        $this->assertTrue($plan->courses->first()->is($course));
+    }
+
     public function test_a_specialization_groups_courses(): void
     {
         $specialization = Specialization::factory()->create();
