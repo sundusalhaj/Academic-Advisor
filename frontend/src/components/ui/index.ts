@@ -1,5 +1,6 @@
 export { Alert } from './Alert'
 export { Button } from './Button'
+export { buttonClasses } from './button-styles'
 export type { ButtonProps } from './Button'
 export { Card } from './Card'
 export { FieldError } from './FieldError'
