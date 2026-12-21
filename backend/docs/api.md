@@ -75,8 +75,9 @@ interface EvaluationStats {
   recommended_percentage: number | null;                         // null when count = 0
 }
 
+type Term = "regular" | "summer";
 interface StudyPlan {
-  id: number; target_semester: number; total_credit_hours: number;
+  id: number; target_semester: number; term: Term; total_credit_hours: number;
   max_credit_hours: number; created_at: string; courses: Course[];
 }
 ```
@@ -183,7 +184,9 @@ Returns `{ data: User }`.
 
 ## 4. Recommendations and plans (batch 3)
 
-### `GET /api/student/recommendations`
+### `GET /api/student/recommendations?term=regular|summer`
+
+`term` is optional and defaults to `regular`.
 
 **200:**
 
@@ -205,13 +208,20 @@ Returns `{ data: User }`.
 3. Then `recommended_percentage`, descending (null last).
 4. Then `code`.
 
-**Credit hour limit:** comes from `config/advisor.php`. The current rule is gpa < 2.00 → 12, otherwise 18. The rule can still change, so it must stay in one place.
+**Credit hour limit:** comes from `config/advisor.php`, kept in one place.
+
+| Term | GPA | Max hours |
+|---|---|---|
+| `regular` | gpa < 2.00 | 12 |
+| `regular` | gpa ≥ 3.00 | 21 |
+| `regular` | otherwise | 18 |
+| `summer` | any | 9 |
 
 **409** `code: "profile_incomplete"`, `missing: ("gpa" | "specialization" | "completed_courses")[]`, when the gpa, the specialization or every completed course is missing.
 
 ### `POST /api/student/plans`
 
-**Body:** `{ course_ids?: number[], target_semester?: number }`.
+**Body:** `{ course_ids?: number[], target_semester?: number, term?: "regular" | "summer" }`. `term` defaults to `regular`, and the limit used is that term's limit.
 
 **If `course_ids` is omitted,** the server auto-fills from the recommendations in order. It adds each course that still fits under `max_credit_hours`, skipping any that would exceed it.
 
