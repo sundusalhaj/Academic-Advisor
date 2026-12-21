@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router'
 import { Alert, buttonClasses, Card } from '../../components/ui'
 
-interface PendingState {
-  /** Server message shown after a successful registration. */
+/** Optional router state: the server message that led here. */
+export interface PendingState {
   message?: string
+  /** `success` after registering, `info` when a pending account tried to sign in. */
+  variant?: 'success' | 'info'
 }
 
 export function PendingPage() {
@@ -31,7 +33,7 @@ export function PendingPage() {
       <h1 className="text-2xl font-bold text-slate-900">حسابك بانتظار الموافقة</h1>
 
       {state.message && (
-        <Alert variant="success" className="mt-5 text-start">
+        <Alert variant={state.variant ?? 'info'} className="mt-5 text-start">
           {state.message}
         </Alert>
       )}
