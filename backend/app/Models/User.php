@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -79,5 +80,30 @@ class User extends Authenticatable
     public function getRememberTokenName()
     {
         return '';
+    }
+
+    /**
+     * The academic profile; only students have one.
+     *
+     * @return HasOne<StudentProfile, $this>
+     */
+    public function profile(): HasOne
+    {
+        return $this->hasOne(StudentProfile::class, 'user_id', 'user_id');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->role === self::ROLE_STUDENT;
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->account_status === self::STATUS_APPROVED;
     }
 }
