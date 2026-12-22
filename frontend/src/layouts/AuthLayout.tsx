@@ -7,7 +7,6 @@ const highlights = [
   'تابع مسارك المهني بخارطة مهارات ومصادر تعلّم',
 ]
 
-/** Split layout for sign-in, registration and status pages. */
 export function AuthLayout() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">

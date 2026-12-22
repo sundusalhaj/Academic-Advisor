@@ -1,8 +1,3 @@
-/**
- * Types from the shared API contract (docs/api_contract.md, v1).
- * Field names mirror the JSON exactly (snake_case).
- */
-
 export type Role = 'student' | 'admin'
 export type AccountStatus = 'pending' | 'approved' | 'rejected'
 
@@ -28,7 +23,6 @@ export interface User {
   account_status: AccountStatus
   email: string | null
   created_at: string
-  /** `null` for admins. */
   profile: StudentProfile | null
 }
 
@@ -50,7 +44,6 @@ export interface StudentCourse {
   updated_at: string
 }
 
-/** Values used by the seed: "video" | "course" | "article" | "book" | "documentation". */
 export type ResourceType = 'video' | 'course' | 'article' | 'book' | 'documentation' | (string & {})
 
 export interface LearningResource {
@@ -83,15 +76,12 @@ export interface Evaluation {
   experience: string | null
   created_at: string
   updated_at: string
-  /** Authors are anonymous to other students. */
   is_mine: boolean
 }
 
 export interface EvaluationStats {
   count: number
-  /** Percentages 0–100 with one decimal. */
   difficulty: { easy: number; medium: number; hard: number }
-  /** `null` when `count` is 0. */
   recommended_percentage: number | null
 }
 
@@ -104,18 +94,12 @@ export interface StudyPlan {
   courses: Course[]
 }
 
-// ---------------------------------------------------------------------------
-// Envelopes and errors
-// ---------------------------------------------------------------------------
-
-/** Every endpoint wraps its payload in `data`. */
 export interface ApiResponse<T> {
   data: T
 }
 
 export type ForbiddenCode = 'forbidden' | 'account_pending' | 'account_rejected'
 
-/** Body of a 4xx response. `errors` only on 422, `code` on 403/409. */
 export interface ApiErrorBody {
   message?: string
   code?: string
@@ -123,17 +107,12 @@ export interface ApiErrorBody {
   [extra: string]: unknown
 }
 
-// ---------------------------------------------------------------------------
-// 1. Auth
-// ---------------------------------------------------------------------------
-
 export interface RegisterPayload {
   university_id: string
   full_name: string
   academic_year: number
   password: string
   password_confirmation: string
-  /** Optional; omitted from the request when empty. */
   email?: string
   student_card_image: File
 }
@@ -144,7 +123,6 @@ export interface RegisterResponse {
 }
 
 export interface LoginPayload {
-  /** University id for students, email for admins. */
   login: string
   password: string
 }
@@ -154,10 +132,6 @@ export interface LoginResult {
   user: User
 }
 
-// ---------------------------------------------------------------------------
-// 2. Catalog
-// ---------------------------------------------------------------------------
-
 export interface CourseFilters {
   semester?: number
   specialization_id?: number
@@ -165,18 +139,14 @@ export interface CourseFilters {
 }
 
 export interface CourseDetail extends Course {
-  /** Courses required before this one. */
   prerequisites: Course[]
-  /** Courses that require this one. */
   dependents: Course[]
   specializations: Specialization[]
   resources: LearningResource[]
   career_paths: { id: number; name: string; relevance_level: number }[]
   evaluation_stats: EvaluationStats
-  /** For students; `null` for admins or when not entered. */
   my_status: CourseStatus | null
   my_evaluation: Evaluation | null
-  /** The student passed this course. */
   can_evaluate: boolean
 }
 
@@ -191,9 +161,7 @@ export interface CourseGraphNode {
 }
 
 export interface CourseGraphEdge {
-  /** Prerequisite course id. */
   source: number
-  /** Dependent course id. */
   target: number
 }
 
@@ -202,14 +170,9 @@ export interface CourseGraph {
   edges: CourseGraphEdge[]
 }
 
-// ---------------------------------------------------------------------------
-// 3. Student academic profile
-// ---------------------------------------------------------------------------
-
 export interface UpdateProfilePayload {
   full_name?: string
   academic_year?: number
-  /** 0–4, two decimals. */
   gpa?: number | null
   specialization_id?: number
   career_path_id?: number | null
@@ -217,17 +180,12 @@ export interface UpdateProfilePayload {
 
 export interface StudentCourseInput {
   status?: CourseStatus
-  /** 0–100. When given, the server derives `status` from it. */
   grade?: number | null
 }
 
 export interface BulkStudentCoursesPayload {
   courses: (StudentCourseInput & { course_id: number })[]
 }
-
-// ---------------------------------------------------------------------------
-// 4. Recommendations and plans
-// ---------------------------------------------------------------------------
 
 export interface RecommendedCourse {
   course: Course
@@ -237,13 +195,11 @@ export interface RecommendedCourse {
 
 export interface Recommendations {
   max_credit_hours: number
-  /** Already ordered by the server. */
   courses: RecommendedCourse[]
 }
 
 export type ProfileMissingItem = 'gpa' | 'specialization' | 'completed_courses'
 
-/** 409 body of `GET /student/recommendations`. */
 export interface ProfileIncompleteError extends ApiErrorBody {
   code: 'profile_incomplete'
   missing: ProfileMissingItem[]
@@ -254,24 +210,18 @@ export interface CreatePlanPayload {
   target_semester?: number
 }
 
-// ---------------------------------------------------------------------------
-// 5. Career paths and evaluations
-// ---------------------------------------------------------------------------
-
 export interface CareerPathSkill extends Skill {
   step_order: number
   resources: LearningResource[]
 }
 
 export interface CareerPathDetail extends CareerPath {
-  /** Ordered by `step_order`. */
   skills: CareerPathSkill[]
   courses: { course: Course; relevance_level: number }[]
 }
 
 export interface CourseEvaluations {
   stats: EvaluationStats
-  /** Newest first. */
   items: Evaluation[]
 }
 
@@ -280,10 +230,6 @@ export interface EvaluationPayload {
   recommended: boolean
   experience?: string | null
 }
-
-// ---------------------------------------------------------------------------
-// 6. Admin
-// ---------------------------------------------------------------------------
 
 export interface AdminEvaluation extends Evaluation {
   course: Course

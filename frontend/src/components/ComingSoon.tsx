@@ -5,7 +5,6 @@ interface ComingSoonProps {
   description?: string
 }
 
-/** Honest placeholder for sections that land in a later release. */
 export function ComingSoon({ title, description }: ComingSoonProps) {
   return (
     <>

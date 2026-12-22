@@ -24,7 +24,6 @@ interface ButtonStyleOptions {
   className?: string
 }
 
-/** Button classes, also usable on links that should look like buttons. */
 export function buttonClasses({
   variant = 'primary',
   size = 'md',

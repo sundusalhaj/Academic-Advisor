@@ -2,7 +2,6 @@ import { cn } from '../lib/cn'
 
 interface LogoProps {
   className?: string
-  /** Light variant for dark backgrounds. */
   inverted?: boolean
 }
 

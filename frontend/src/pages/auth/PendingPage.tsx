@@ -1,10 +1,8 @@
 import { Link, useLocation } from 'react-router'
 import { Alert, buttonClasses, Card } from '../../components/ui'
 
-/** Optional router state: the server message that led here. */
 export interface PendingState {
   message?: string
-  /** `success` after registering, `info` when a pending account tried to sign in. */
   variant?: 'success' | 'info'
 }
 

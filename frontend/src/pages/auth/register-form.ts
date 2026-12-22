@@ -1,6 +1,5 @@
 import type { RegisterPayload } from '../../api/types'
 
-/** Mirrors the backend rules of `POST /auth/register`. */
 export const REGISTER_RULES = {
   universityIdMax: 20,
   fullNameMax: 100,
@@ -14,7 +13,6 @@ export const REGISTER_RULES = {
 export interface RegisterFormValues {
   university_id: string
   full_name: string
-  /** Select value: '' until chosen. */
   academic_year: string
   password: string
   password_confirmation: string
@@ -25,7 +23,6 @@ export interface RegisterFormValues {
 export type RegisterField = keyof RegisterFormValues
 export type RegisterErrors = Partial<Record<RegisterField, string>>
 
-/** Display order, used to focus the first invalid field. */
 export const REGISTER_FIELDS: RegisterField[] = [
   'university_id',
   'full_name',
@@ -53,7 +50,6 @@ export function isAcceptedCardType(file: File): boolean {
   return REGISTER_RULES.cardExtensions.test(file.name)
 }
 
-/** Returns an error for the card image, or `undefined` when it is valid. */
 export function validateCardImage(file: File | null): string | undefined {
   if (!file) return 'أرفق صورة البطاقة الجامعية.'
   if (!isAcceptedCardType(file)) return 'يجب أن تكون الصورة بصيغة JPG أو PNG.'
@@ -96,7 +92,6 @@ export function validateRegister(values: RegisterFormValues): RegisterErrors {
   return errors
 }
 
-/** Converts valid form values into the API payload. */
 export function toRegisterPayload(values: RegisterFormValues): RegisterPayload {
   if (!values.student_card_image) throw new Error('student_card_image is required')
   const email = values.email.trim()

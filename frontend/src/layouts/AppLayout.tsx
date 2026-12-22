@@ -9,7 +9,6 @@ import { navigation } from './navigation'
 
 const roleLabels = { student: 'طالب', admin: 'مدير' } as const
 
-/** Shell for signed-in pages: header, role-based navigation, content. */
 export function AppLayout() {
   const { user, logout } = useAuth()
   const [loggingOut, setLoggingOut] = useState(false)

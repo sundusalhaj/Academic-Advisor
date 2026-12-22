@@ -1,6 +1,5 @@
 const TOKEN_KEY = 'academic-advisor.token'
 
-/** Sanctum bearer token persisted in localStorage. */
 export const tokenStorage = {
   get(): string | null {
     try {
@@ -16,7 +15,6 @@ export const tokenStorage = {
     try {
       localStorage.removeItem(TOKEN_KEY)
     } catch {
-      // storage unavailable: nothing to clear
     }
   },
 }

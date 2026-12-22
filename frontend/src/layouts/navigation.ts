@@ -3,7 +3,6 @@ import type { Role } from '../api/types'
 export interface NavItem {
   to: string
   label: string
-  /** Match the path exactly (for index routes). */
   end?: boolean
 }
 

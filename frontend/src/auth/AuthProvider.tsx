@@ -8,15 +8,10 @@ import { FullPageError } from '../components/FullPageError'
 import { tokenStorage } from '../lib/token-storage'
 import { AuthContext, meQueryKey, type AuthContextValue } from './auth-context'
 
-/** Students may use the app only once an admin has approved them. */
 function canUseApp(user: User): boolean {
   return user.role === 'admin' || user.account_status === 'approved'
 }
 
-/**
- * Owns the session: the bearer token in localStorage and the current user,
- * which is bootstrapped from `GET /auth/me` when a token exists.
- */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const [token, setToken] = useState<string | null>(() => tokenStorage.get())
@@ -31,8 +26,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear()
   }, [dropToken, queryClient])
 
-  // Any 401 on an authenticated request ends the session; route guards
-  // then send the visitor to /login.
   useEffect(() => {
     setUnauthorizedHandler(clearSession)
     return () => setUnauthorizedHandler(null)
@@ -45,15 +38,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryFn: async (): Promise<User | null> => {
       try {
         const user = await authApi.me()
-        // The account may have been suspended since the token was issued.
         if (!canUseApp(user)) {
           dropToken()
           return null
         }
         return user
       } catch (error) {
-        // A 4xx means the token is no longer usable; 5xx/network errors are
-        // surfaced so the user can retry without losing the session.
         const { status } = parseApiError(error)
         if (status !== null && status < 500) {
           dropToken()
@@ -81,7 +71,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await authApi.logout()
     } catch {
-      // The token is dropped locally either way.
     } finally {
       clearSession()
     }
@@ -96,8 +85,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [status, user, login, logout],
   )
 
-  // Server unreachable or failing while restoring a saved session: offer a
-  // retry instead of silently signing the user out.
   if (token !== null && !user && meQuery.isError) {
     return (
       <FullPageError

@@ -2,7 +2,6 @@ import { cn } from '../../lib/cn'
 
 interface SpinnerProps {
   className?: string
-  /** Accessible label; pass an empty string when the spinner is decorative. */
   label?: string
 }
 

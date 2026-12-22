@@ -2,10 +2,6 @@ import axios from 'axios'
 import { API_URL } from '../config'
 import { tokenStorage } from '../lib/token-storage'
 
-/**
- * Shared axios instance. No default Content-Type: axios sets JSON for plain
- * objects and lets the browser set the multipart boundary for FormData.
- */
 export const api = axios.create({
   baseURL: API_URL,
   headers: { Accept: 'application/json' },
@@ -21,7 +17,6 @@ api.interceptors.request.use((config) => {
 type UnauthorizedHandler = () => void
 let onUnauthorized: UnauthorizedHandler | null = null
 
-/** Registers what to do when an authenticated request gets a 401. */
 export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): void {
   onUnauthorized = handler
 }

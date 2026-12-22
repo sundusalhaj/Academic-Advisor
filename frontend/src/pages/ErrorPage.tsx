@@ -2,7 +2,6 @@ import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { buttonClasses } from '../components/ui'
 import { NotFoundPage } from './NotFoundPage'
 
-/** Fallback for unexpected errors thrown while rendering a route. */
 export function ErrorPage() {
   const error = useRouteError()
 

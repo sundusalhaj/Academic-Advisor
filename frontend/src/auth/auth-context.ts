@@ -6,9 +6,7 @@ export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated'
 export interface AuthContextValue {
   status: AuthStatus
   user: User | null
-  /** Signs in, stores the token and returns the user. Throws on failure. */
   login: (payload: LoginPayload) => Promise<User>
-  /** Revokes the token on the server (best effort) and clears the session. */
   logout: () => Promise<void>
 }
 

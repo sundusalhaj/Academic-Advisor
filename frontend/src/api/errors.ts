@@ -2,15 +2,10 @@ import axios from 'axios'
 import type { ApiErrorBody } from './types'
 
 export interface ApiError {
-  /** HTTP status, or `null` when the server could not be reached. */
   status: number | null
-  /** Message to show the user (from the server when it sent one). */
   message: string
-  /** Machine-readable code on 403/409, e.g. `account_pending`. */
   code: string | null
-  /** First validation message per field (422). */
   fieldErrors: Record<string, string>
-  /** The raw response body, for extra keys such as `missing`. */
   body: ApiErrorBody | null
 }
 
@@ -43,7 +38,6 @@ function firstMessages(errors: unknown): Record<string, string> {
   return result
 }
 
-/** Normalises any thrown value (usually an AxiosError) into an `ApiError`. */
 export function parseApiError(error: unknown): ApiError {
   if (!axios.isAxiosError(error)) {
     return { status: null, message: UNKNOWN_ERROR_MESSAGE, code: null, fieldErrors: {}, body: null }

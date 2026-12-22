@@ -4,7 +4,6 @@ import { useAuth } from '../auth/auth-context'
 import { homePathFor } from '../auth/home'
 import { FullPageSpinner } from '../components/FullPageSpinner'
 
-/** Only signed-in users with the given role may enter; others are redirected. */
 export function RequireRole({ role }: { role: Role }) {
   const { status, user } = useAuth()
   const location = useLocation()
@@ -22,7 +21,6 @@ export function RequireRole({ role }: { role: Role }) {
   return <Outlet />
 }
 
-/** Pages for signed-out visitors only (login, register). */
 export function GuestOnly() {
   const { status, user } = useAuth()
 

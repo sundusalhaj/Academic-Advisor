@@ -15,7 +15,6 @@ export const router = createBrowserRouter([
   {
     errorElement: <ErrorPage />,
     children: [
-      // Public
       {
         element: <AuthLayout />,
         children: [
@@ -30,7 +29,6 @@ export const router = createBrowserRouter([
         ],
       },
 
-      // Student area
       {
         path: '/',
         element: <RequireRole role="student" />,
@@ -48,7 +46,6 @@ export const router = createBrowserRouter([
         ],
       },
 
-      // Admin area
       {
         path: 'admin',
         element: <RequireRole role="admin" />,

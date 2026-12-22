@@ -38,7 +38,6 @@ export function RegisterPage() {
   const idFor = (field: RegisterField) => `${baseId}-${field}`
   const errorIdFor = (field: RegisterField) => `${baseId}-${field}-error`
 
-  // Release the preview object URL when leaving the page.
   useEffect(
     () => () => {
       if (previewRef.current) URL.revokeObjectURL(previewRef.current)
