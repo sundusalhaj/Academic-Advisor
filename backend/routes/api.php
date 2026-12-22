@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\SpecializationController;
+use App\Http\Controllers\Api\Student\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -22,4 +23,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('courses', [CourseController::class, 'index']);
     Route::get('courses/graph', [CourseController::class, 'graph']);
     Route::get('courses/{course}', [CourseController::class, 'show'])->whereNumber('course');
+});
+
+Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student')->group(function () {
+    Route::get('profile', [ProfileController::class, 'show']);
+    Route::put('profile', [ProfileController::class, 'update']);
 });
