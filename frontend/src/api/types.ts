@@ -85,9 +85,12 @@ export interface EvaluationStats {
   recommended_percentage: number | null
 }
 
+export type Term = 'regular' | 'summer'
+
 export interface StudyPlan {
   id: number
   target_semester: number
+  term: Term
   total_credit_hours: number
   max_credit_hours: number
   created_at: string
@@ -205,9 +208,14 @@ export interface ProfileIncompleteError extends ApiErrorBody {
   missing: ProfileMissingItem[]
 }
 
+export interface RecommendationsQuery {
+  term?: Term
+}
+
 export interface CreatePlanPayload {
   course_ids?: number[]
   target_semester?: number
+  term?: Term
 }
 
 export interface CareerPathSkill extends Skill {
