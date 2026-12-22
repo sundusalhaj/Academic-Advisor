@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -70,5 +72,24 @@ class Course extends Model
     public function evaluations(): HasMany
     {
         return $this->hasMany(CourseEvaluation::class, 'course_id', 'course_id');
+    }
+
+    #[Scope]
+    protected function ordered(Builder $query): void
+    {
+        $query->orderBy('semester_number')->orderBy('course_code')->orderBy('course_id');
+    }
+
+    #[Scope]
+    protected function filter(Builder $query, array $filters): void
+    {
+        $query
+            ->when($filters['semester'] ?? null, fn (Builder $q, $semester) => $q->where('semester_number', $semester))
+            ->when($filters['specialization_id'] ?? null, fn (Builder $q, $id) => $q->whereRelation('specializations', 'specialization.specialization_id', $id))
+            ->when(trim($filters['search'] ?? ''), function (Builder $q, string $search) {
+                $pattern = '%'.$search.'%';
+
+                $q->where(fn (Builder $q) => $q->where('course_name', 'like', $pattern)->orWhere('course_code', 'like', $pattern));
+            });
     }
 }

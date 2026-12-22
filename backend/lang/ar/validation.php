@@ -57,6 +57,8 @@ return [
         'gpa' => 'المعدل',
         'specialization_id' => 'الاختصاص',
         'career_path_id' => 'المسار المهني',
+        'semester' => 'الفصل',
+        'search' => 'نص البحث',
     ],
 
 ];
