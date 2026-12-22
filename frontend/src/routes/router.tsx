@@ -8,6 +8,7 @@ import { PendingPage } from '../pages/auth/PendingPage'
 import { RegisterPage } from '../pages/auth/RegisterPage'
 import { ErrorPage } from '../pages/ErrorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
 import { GuestOnly, RequireRole } from './guards'
 import type { RouteHandle } from './handle'
@@ -48,8 +49,8 @@ export const router = createBrowserRouter([
               },
               {
                 path: 'courses',
-                element: <ComingSoon title="المقررات الدراسية" />,
                 handle: crumb('المقررات الدراسية'),
+                children: [{ index: true, element: <CoursesPage /> }],
               },
               {
                 path: 'plans',
