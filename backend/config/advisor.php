@@ -7,4 +7,6 @@ return [
         'password' => env('ADMIN_PASSWORD', 'Admin@12345'),
     ],
 
+    'pass_grade' => 50,
+
 ];

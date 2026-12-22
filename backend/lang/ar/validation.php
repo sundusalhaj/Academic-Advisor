@@ -59,6 +59,13 @@ return [
         'career_path_id' => 'المسار المهني',
         'semester' => 'الفصل',
         'search' => 'نص البحث',
+        'courses' => 'المقررات',
+        'courses.*' => 'المقرر',
+        'courses.*.course_id' => 'المقرر',
+        'courses.*.status' => 'الحالة',
+        'courses.*.grade' => 'العلامة',
+        'status' => 'الحالة',
+        'grade' => 'العلامة',
     ],
 
 ];
