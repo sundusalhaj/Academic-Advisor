@@ -7,18 +7,24 @@ use Illuminate\Database\Seeder;
 
 class SpecializationSeeder extends Seeder
 {
+    public const NAMES = [
+        'SE' => 'هندسة البرمجيات ونظم المعلومات',
+        'AI' => 'الذكاء الصنعي',
+        'NET' => 'الشبكات الحاسوبية',
+    ];
+
+    private const DESCRIPTIONS = [
+        'SE' => 'تصميم الأنظمة البرمجية وتطويرها وإدارتها، وبناء نظم المعلومات وقواعد البيانات.',
+        'AI' => 'تعلم الآلة ومعالجة اللغات الطبيعية والرؤية الحاسوبية والأنظمة الذكية.',
+        'NET' => 'تصميم الشبكات الحاسوبية وإدارتها وأمنها، والأنظمة الموزعة.',
+    ];
+
     public function run(): void
     {
-        $specializations = [
-            'هندسة البرمجيات ونظم المعلومات' => 'تصميم الأنظمة البرمجية وتطويرها وإدارتها، وبناء نظم المعلومات وقواعد البيانات.',
-            'الذكاء الصنعي' => 'تعلم الآلة ومعالجة اللغات الطبيعية والرؤية الحاسوبية والأنظمة الذكية.',
-            'الشبكات الحاسوبية' => 'تصميم الشبكات الحاسوبية وإدارتها وأمنها، والأنظمة الموزعة.',
-        ];
-
-        foreach ($specializations as $name => $description) {
+        foreach (self::NAMES as $key => $name) {
             Specialization::updateOrCreate(
                 ['specialization_name' => $name],
-                ['description' => $description],
+                ['description' => self::DESCRIPTIONS[$key]],
             );
         }
     }
