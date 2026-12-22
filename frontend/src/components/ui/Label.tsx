@@ -1,4 +1,4 @@
-import type { LabelHTMLAttributes } from 'react'
+import type { LabelHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -8,14 +8,22 @@ export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 
 export function Label({ required, optional, className, children, ...props }: LabelProps) {
   return (
-    <label className={cn('mb-1.5 block text-sm font-medium text-slate-700', className)} {...props}>
+    <label className={cn('mb-1 block text-[13px] font-medium text-gray-800', className)} {...props}>
       {children}
       {required && (
-        <span className="ms-1 text-red-600" aria-hidden="true">
+        <span className="ms-0.5 text-red-700" aria-hidden="true">
           *
         </span>
       )}
-      {optional && <span className="ms-1.5 text-xs font-normal text-slate-500">(اختياري)</span>}
+      {optional && <span className="ms-1.5 font-normal text-gray-500">(اختياري)</span>}
     </label>
+  )
+}
+
+export function HelpText({ id, className, children }: { id?: string; className?: string; children: ReactNode }) {
+  return (
+    <p id={id} className={cn('mt-1 text-xs leading-relaxed text-gray-500', className)}>
+      {children}
+    </p>
   )
 }

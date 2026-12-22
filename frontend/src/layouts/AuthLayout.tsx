@@ -1,53 +1,26 @@
 import { Outlet } from 'react-router'
-import { Logo } from '../components/Logo'
-
-const highlights = [
-  'اعرف المقررات المتاحة لك حسب المتطلبات السابقة',
-  'احصل على توصيات وخطة دراسية ضمن ساعاتك المسموحة',
-  'تابع مسارك المهني بخارطة مهارات ومصادر تعلّم',
-]
 
 export function AuthLayout() {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <Logo inverted />
-        <div className="relative z-10 max-w-md space-y-6">
-          <h2 className="text-3xl leading-snug font-bold">خطّط مسيرتك الجامعية بثقة</h2>
-          <ul className="space-y-4">
-            {highlights.map((text) => (
-              <li key={text} className="flex gap-3 text-brand-50">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="mt-0.5 size-5 shrink-0 text-brand-200"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-                {text}
-              </li>
-            ))}
-          </ul>
+    <div className="flex min-h-dvh flex-col lg:flex-row">
+      <aside className="bg-primary-700 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[360px] lg:shrink-0 lg:flex-col lg:justify-between">
+        <div className="px-5 py-4 lg:px-10 lg:pt-14">
+          <p className="text-base font-semibold lg:text-xl">المرشد الأكاديمي التفاعلي</p>
+          <p className="mt-0.5 text-[13px] text-primary-100 lg:mt-1 lg:text-sm">جامعة الشام الخاصة</p>
+          <div className="mt-6 hidden h-px w-16 bg-accent-500 lg:block" aria-hidden="true" />
+          <p className="mt-6 hidden max-w-xs text-[13px] leading-relaxed text-primary-100 lg:block">
+            نظام لتخطيط المسار الدراسي وفق المتطلبات السابقة، مع توصيات بالمقررات وخطط فصلية
+            ومسارات مهنية.
+          </p>
         </div>
-        <p className="text-sm text-brand-200">مشروع جامعي: المرشد الأكاديمي التفاعلي</p>
-        <div
-          className="pointer-events-none absolute -bottom-32 -start-32 size-96 rounded-full bg-white/5"
-          aria-hidden="true"
-        />
+        <div className="h-0.5 bg-accent-500 lg:hidden" aria-hidden="true" />
+        <p className="hidden px-10 pb-8 text-xs text-primary-200 lg:block">
+          للاستفسار حول الحسابات يرجى مراجعة شؤون الطلاب.
+        </p>
       </aside>
 
-      <main className="flex flex-col items-center justify-center px-4 py-10 sm:px-8">
-        <div className="mb-8 lg:hidden">
-          <Logo />
-        </div>
-        <div className="w-full max-w-lg">
-          <Outlet />
-        </div>
+      <main className="flex-1 px-4 py-8 sm:px-8 lg:px-16 lg:py-14">
+        <Outlet />
       </main>
     </div>
   )

@@ -1,15 +1,28 @@
 import { useMutation } from '@tanstack/react-query'
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { parseApiError, type ApiError } from '../../api/errors'
 import type { LoginPayload } from '../../api/types'
 import { useAuth } from '../../auth/auth-context'
 import { homePathFor, isPathAllowedFor } from '../../auth/home'
-import { Alert, Button, Card, FieldError, Input, Label } from '../../components/ui'
+import {
+  Alert,
+  Button,
+  Card,
+  CardBody,
+  ErrorSummary,
+  FieldError,
+  HelpText,
+  Input,
+  Label,
+  type ErrorSummaryItem,
+} from '../../components/ui'
 import type { PendingState } from './PendingPage'
 
 type Field = keyof LoginPayload
 type FieldErrors = Partial<Record<Field, string>>
+
+const FIELDS: Field[] = ['login', 'password']
 
 function validate(values: LoginPayload): FieldErrors {
   const errors: FieldErrors = {}
@@ -23,6 +36,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from
+  const summaryRef = useRef<HTMLDivElement>(null)
 
   const [values, setValues] = useState<LoginPayload>({ login: '', password: '' })
   const [clientErrors, setClientErrors] = useState<FieldErrors>({})
@@ -38,6 +52,10 @@ export function LoginPage() {
       if (apiError.status === 403 && apiError.code === 'account_pending') {
         const state: PendingState = { message: apiError.message, variant: 'info' }
         navigate('/pending', { state })
+        return
+      }
+      if (Object.keys(apiError.fieldErrors).length > 0) {
+        requestAnimationFrame(() => summaryRef.current?.focus())
       }
     },
   })
@@ -52,12 +70,13 @@ export function LoginPage() {
   const showGeneralError =
     serverError !== null && !isRejected && serverError.code !== 'account_pending' && !hasFieldErrors
 
-  const ids = {
-    login: useId(),
-    loginError: useId(),
-    password: useId(),
-    passwordError: useId(),
-  }
+  const baseId = useId()
+  const idFor = (field: Field) => `${baseId}-${field}`
+  const errorIdFor = (field: Field) => `${baseId}-${field}-error`
+
+  const summaryItems: ErrorSummaryItem[] = FIELDS.flatMap((field) =>
+    fieldErrors[field] ? [{ fieldId: idFor(field), message: fieldErrors[field] }] : [],
+  )
 
   function update(field: Field, value: string) {
     setValues((v) => ({ ...v, [field]: value }))
@@ -69,16 +88,22 @@ export function LoginPage() {
     event.preventDefault()
     const errors = validate(values)
     setClientErrors(errors)
-    if (Object.keys(errors).length > 0) return
+    if (Object.keys(errors).length > 0) {
+      requestAnimationFrame(() => summaryRef.current?.focus())
+      return
+    }
     mutation.mutate({ login: values.login.trim(), password: values.password })
   }
 
   return (
-    <Card>
-      <h1 className="text-2xl font-bold text-slate-900">تسجيل الدخول</h1>
-      <p className="mt-2 text-slate-600">أهلاً بعودتك! سجّل الدخول لمتابعة خطتك الدراسية.</p>
+    <div className="max-w-md">
+      <h1 className="text-xl font-semibold text-gray-900">تسجيل الدخول</h1>
+      <p className="mt-1 text-[13px] text-gray-600">
+        يدخل الطالب برقمه الجامعي، ويدخل مدير النظام ببريده الإلكتروني.
+      </p>
 
-      <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+        <ErrorSummary ref={summaryRef} items={summaryItems} />
         {isRejected && (
           <Alert variant="error" title="تم رفض طلب إنشاء الحساب">
             {serverError.message}
@@ -86,50 +111,53 @@ export function LoginPage() {
         )}
         {showGeneralError && <Alert variant="error">{serverError.message}</Alert>}
 
-        <div>
-          <Label htmlFor={ids.login}>الرقم الجامعي أو البريد الإلكتروني</Label>
-          <Input
-            id={ids.login}
-            name="login"
-            autoComplete="username"
-            dir="auto"
-            autoFocus
-            value={values.login}
-            onChange={(e) => update('login', e.target.value)}
-            invalid={Boolean(fieldErrors.login)}
-            aria-describedby={ids.loginError}
-            required
-          />
-          <FieldError id={ids.loginError} message={fieldErrors.login} />
-        </div>
+        <Card>
+          <CardBody className="space-y-4 py-5">
+            <div>
+              <Label htmlFor={idFor('login')}>الرقم الجامعي أو البريد الإلكتروني</Label>
+              <Input
+                id={idFor('login')}
+                name="login"
+                autoComplete="username"
+                dir="auto"
+                value={values.login}
+                onChange={(e) => update('login', e.target.value)}
+                invalid={Boolean(fieldErrors.login)}
+                aria-describedby={errorIdFor('login')}
+                required
+              />
+              <FieldError id={errorIdFor('login')} message={fieldErrors.login} />
+            </div>
 
-        <div>
-          <Label htmlFor={ids.password}>كلمة المرور</Label>
-          <Input
-            id={ids.password}
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            value={values.password}
-            onChange={(e) => update('password', e.target.value)}
-            invalid={Boolean(fieldErrors.password)}
-            aria-describedby={ids.passwordError}
-            required
-          />
-          <FieldError id={ids.passwordError} message={fieldErrors.password} />
-        </div>
+            <div>
+              <Label htmlFor={idFor('password')}>كلمة المرور</Label>
+              <Input
+                id={idFor('password')}
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={values.password}
+                onChange={(e) => update('password', e.target.value)}
+                invalid={Boolean(fieldErrors.password)}
+                aria-describedby={errorIdFor('password')}
+                required
+              />
+              <FieldError id={errorIdFor('password')} message={fieldErrors.password} />
+            </div>
 
-        <Button type="submit" size="lg" fullWidth loading={mutation.isPending}>
-          {mutation.isPending ? 'جارٍ تسجيل الدخول…' : 'تسجيل الدخول'}
-        </Button>
+            <Button type="submit" fullWidth loading={mutation.isPending}>
+              {mutation.isPending ? 'جارٍ التحقق…' : 'تسجيل الدخول'}
+            </Button>
+          </CardBody>
+        </Card>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
-        طالب جديد؟{' '}
-        <Link to="/register" className="font-medium text-brand-700 hover:underline">
-          أنشئ حساباً
+      <HelpText className="mt-4 text-[13px] text-gray-600">
+        ليس لديك حساب؟{' '}
+        <Link to="/register" className="font-medium text-primary-700 underline-offset-2 hover:underline">
+          إنشاء حساب طالب
         </Link>
-      </p>
-    </Card>
+      </HelpText>
+    </div>
   )
 }

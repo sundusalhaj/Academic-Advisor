@@ -3,33 +3,58 @@
 @theme {
   --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, 'Segoe UI', Tahoma, sans-serif;
 
-  --color-brand-50: var(--color-indigo-50);
-  --color-brand-100: var(--color-indigo-100);
-  --color-brand-200: var(--color-indigo-200);
-  --color-brand-300: var(--color-indigo-300);
-  --color-brand-400: var(--color-indigo-400);
-  --color-brand-500: var(--color-indigo-500);
-  --color-brand-600: var(--color-indigo-600);
-  --color-brand-700: var(--color-indigo-700);
-  --color-brand-800: var(--color-indigo-800);
-  --color-brand-900: var(--color-indigo-900);
+  --color-primary-50: #eef5f3;
+  --color-primary-100: #d6e8e3;
+  --color-primary-200: #add0c7;
+  --color-primary-300: #7cb1a3;
+  --color-primary-400: #4e9080;
+  --color-primary-500: #307464;
+  --color-primary-600: #255f53;
+  --color-primary-700: #1d4c44;
+  --color-primary-800: #173e37;
+  --color-primary-900: #11302b;
+  --color-primary-950: #0a1f1b;
+
+  --color-accent-50: #fbf8f1;
+  --color-accent-100: #f4ecdb;
+  --color-accent-200: #e9d8b6;
+  --color-accent-300: #dcc293;
+  --color-accent-400: #d1b17d;
+  --color-accent-500: #c6a46b;
+  --color-accent-600: #a98750;
+  --color-accent-700: #876a3e;
+  --color-accent-800: #654f2f;
+  --color-accent-900: #463720;
+
+  --color-gray-50: #f6f7f6;
+  --color-gray-100: #eef1ef;
+  --color-gray-200: #dde3e0;
+  --color-gray-300: #c6cfcb;
+  --color-gray-400: #97a59f;
+  --color-gray-500: #6b7b75;
+  --color-gray-600: #53625d;
+  --color-gray-700: #3d4a46;
+  --color-gray-800: #27332f;
+  --color-gray-900: #14211e;
+  --color-gray-950: #0b1512;
+
+  --color-canvas: #fcfbf7;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply min-h-dvh bg-slate-50 font-sans text-slate-800 antialiased;
+    @apply min-h-dvh bg-canvas font-sans text-sm text-gray-900 antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-primary-600;
   }
 
   ::selection {
-    @apply bg-brand-100 text-brand-900;
+    @apply bg-primary-100 text-primary-900;
   }
 }

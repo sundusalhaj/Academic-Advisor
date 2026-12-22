@@ -1,20 +1,21 @@
 import { cn } from '../../lib/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800',
+  primary: 'border border-primary-700 bg-primary-700 text-white hover:bg-primary-800 active:bg-primary-900',
   secondary:
-    'border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-  danger: 'bg-red-600 text-white shadow-sm hover:bg-red-700 active:bg-red-800',
+    'border border-primary-700 bg-white text-primary-700 hover:bg-primary-50 active:bg-primary-100',
+  accent: 'border border-accent-600 bg-accent-500 text-gray-900 hover:bg-accent-400 active:bg-accent-600',
+  ghost: 'border border-transparent text-gray-700 hover:bg-gray-100 hover:text-gray-900',
+  danger: 'border border-red-700 bg-red-700 text-white hover:bg-red-800 active:bg-red-900',
 }
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 rounded-lg px-3 text-sm',
-  md: 'h-10 gap-2 rounded-lg px-4 text-sm',
-  lg: 'h-12 gap-2 rounded-xl px-6 text-base',
+  sm: 'h-8 gap-1.5 px-3 text-[13px]',
+  md: 'h-9 gap-2 px-4 text-sm',
+  lg: 'h-10 gap-2 px-5 text-sm',
 }
 
 interface ButtonStyleOptions {
@@ -31,9 +32,9 @@ export function buttonClasses({
   className,
 }: ButtonStyleOptions = {}): string {
   return cn(
-    'inline-flex items-center justify-center font-medium transition-colors',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
-    'disabled:cursor-not-allowed disabled:opacity-60',
+    'inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap transition-colors',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600',
+    'disabled:cursor-not-allowed disabled:opacity-55',
     variants[variant],
     sizes[size],
     fullWidth && 'w-full',

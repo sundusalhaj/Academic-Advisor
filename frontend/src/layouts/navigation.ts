@@ -1,24 +1,71 @@
+import {
+  BookOpen,
+  House,
+  LayoutDashboard,
+  ListChecks,
+  MessageSquareText,
+  Route,
+  UserCheck,
+  UserRound,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Role } from '../api/types'
 
 export interface NavItem {
   to: string
   label: string
+  icon: LucideIcon
   end?: boolean
+  soon?: boolean
 }
 
-export const navigation: Record<Role, NavItem[]> = {
+export interface NavGroup {
+  label: string
+  items: NavItem[]
+}
+
+export const navigation: Record<Role, NavGroup[]> = {
   student: [
-    { to: '/', label: 'الرئيسية', end: true },
-    { to: '/profile', label: 'ملفي الأكاديمي' },
-    { to: '/courses', label: 'المقررات' },
-    { to: '/plans', label: 'التوصيات والخطط' },
-    { to: '/career-paths', label: 'المسارات المهنية' },
+    {
+      label: 'عام',
+      items: [{ to: '/', label: 'الرئيسية', icon: House, end: true }],
+    },
+    {
+      label: 'الدراسة',
+      items: [
+        { to: '/profile', label: 'الملف الأكاديمي', icon: UserRound, soon: true },
+        { to: '/courses', label: 'المقررات الدراسية', icon: BookOpen, soon: true },
+        { to: '/plans', label: 'التوصيات والخطط', icon: ListChecks, soon: true },
+      ],
+    },
+    {
+      label: 'المستقبل المهني',
+      items: [{ to: '/career-paths', label: 'المسارات المهنية', icon: Route, soon: true }],
+    },
   ],
   admin: [
-    { to: '/admin', label: 'لوحة التحكم', end: true },
-    { to: '/admin/students', label: 'طلبات التسجيل' },
-    { to: '/admin/courses', label: 'المقررات' },
-    { to: '/admin/career-paths', label: 'المسارات المهنية' },
-    { to: '/admin/evaluations', label: 'التقييمات' },
+    {
+      label: 'عام',
+      items: [{ to: '/admin', label: 'لوحة التحكم', icon: LayoutDashboard, end: true, soon: true }],
+    },
+    {
+      label: 'شؤون الطلاب',
+      items: [{ to: '/admin/students', label: 'طلبات التسجيل', icon: UserCheck, soon: true }],
+    },
+    {
+      label: 'المحتوى الأكاديمي',
+      items: [
+        { to: '/admin/courses', label: 'المقررات الدراسية', icon: BookOpen, soon: true },
+        { to: '/admin/career-paths', label: 'المسارات المهنية', icon: Route, soon: true },
+      ],
+    },
+    {
+      label: 'الجودة',
+      items: [
+        { to: '/admin/evaluations', label: 'تقييمات المقررات', icon: MessageSquareText, soon: true },
+      ],
+    },
   ],
 }
+
+export const roleLabels: Record<Role, string> = { student: 'طالب', admin: 'مدير النظام' }

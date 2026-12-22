@@ -1,63 +1,65 @@
-import { Link } from 'react-router'
 import { useAuth } from '../../auth/auth-context'
-import { Card, PageHeader } from '../../components/ui'
+import { Alert, Badge, Card, CardHeader, PageHeader } from '../../components/ui'
+import { cn } from '../../lib/cn'
+import { formatAcademicYear, formatDate } from '../../lib/format'
 
-const sections = [
-  { to: '/profile', title: 'ملفي الأكاديمي', text: 'المعدل والتخصص والمقررات المنجزة.' },
-  { to: '/courses', title: 'المقررات', text: 'شجرة المقررات والمتطلبات السابقة.' },
-  { to: '/plans', title: 'التوصيات والخطط', text: 'مقررات مقترحة وخطة للفصل القادم.' },
-  { to: '/career-paths', title: 'المسارات المهنية', text: 'خارطة المهارات ومصادر التعلّم.' },
-]
+const NOT_SET = 'غير محدد'
 
 export function DashboardPage() {
   const { user } = useAuth()
   const profile = user?.profile
+  if (!user || !profile) return null
+
+  const missing = [
+    profile.gpa === null && 'المعدل التراكمي',
+    profile.specialization === null && 'التخصص',
+  ].filter(Boolean)
+
+  const rows: { label: string; value: string; numeric?: boolean; ltr?: boolean }[] = [
+    { label: 'الرقم الجامعي', value: profile.university_id, numeric: true, ltr: true },
+    { label: 'الاسم الكامل', value: profile.full_name },
+    { label: 'السنة الدراسية', value: formatAcademicYear(profile.academic_year) },
+    { label: 'المعدل التراكمي', value: profile.gpa !== null ? profile.gpa.toFixed(2) : NOT_SET, numeric: true },
+    { label: 'التخصص', value: profile.specialization?.name ?? NOT_SET },
+    { label: 'المسار المهني', value: profile.career_path?.name ?? NOT_SET },
+    { label: 'البريد الإلكتروني', value: user.email ?? NOT_SET, ltr: user.email !== null },
+    { label: 'تاريخ إنشاء الحساب', value: formatDate(user.created_at), numeric: true },
+  ]
 
   return (
     <>
-      <PageHeader
-        title={profile ? `أهلاً، ${profile.full_name}` : 'أهلاً بك'}
-        description="هذه لوحتك الرئيسية في المرشد الأكاديمي."
-      />
+      <PageHeader title="الرئيسية" description={`مرحباً ${profile.full_name}.`} />
 
-      {profile && (
-        <Card className="mb-8">
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">بياناتي</h2>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Info label="الرقم الجامعي" value={profile.university_id} />
-            <Info label="السنة الدراسية" value={String(profile.academic_year)} />
-            <Info label="التخصص" value={profile.specialization?.name ?? 'لم يُحدَّد بعد'} />
-            <Info label="المسار المهني" value={profile.career_path?.name ?? 'لم يُحدَّد بعد'} />
-          </dl>
-        </Card>
+      {missing.length > 0 && (
+        <Alert variant="warning" title="الملف الأكاديمي غير مكتمل" className="mb-5">
+          تتطلب توصيات المقررات إدخال: {missing.join('، ')}، إضافة إلى المقررات المنجزة. ستُتاح
+          صفحة الملف الأكاديمي في إصدار لاحق.
+        </Alert>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {sections.map((s) => (
-          <Link
-            key={s.to}
-            to={s.to}
-            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-300 hover:shadow"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold text-slate-900 group-hover:text-brand-700">{s.title}</h2>
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
-                قريباً
-              </span>
+      <Card>
+        <CardHeader
+          title="بيانات الطالب"
+          description="البيانات المسجلة في النظام."
+          actions={<Badge variant="success">حساب مفعّل</Badge>}
+        />
+        <dl className="divide-y divide-gray-100">
+          {rows.map((row) => (
+            <div key={row.label} className="grid gap-1 px-5 py-2.5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4">
+              <dt className="text-[13px] text-gray-500">{row.label}</dt>
+              <dd
+                className={cn(
+                  'text-[13px] font-medium',
+                  row.value === NOT_SET ? 'text-gray-400' : 'text-gray-900',
+                  row.numeric && 'tabular-nums',
+                )}
+              >
+                {row.ltr ? <span dir="ltr">{row.value}</span> : row.value}
+              </dd>
             </div>
-            <p className="mt-1 text-sm text-slate-600">{s.text}</p>
-          </Link>
-        ))}
-      </div>
+          ))}
+        </dl>
+      </Card>
     </>
-  )
-}
-
-function Info({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-sm text-slate-500">{label}</dt>
-      <dd className="mt-0.5 font-medium text-slate-900">{value}</dd>
-    </div>
   )
 }

@@ -10,6 +10,9 @@ import { ErrorPage } from '../pages/ErrorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
 import { GuestOnly, RequireRole } from './guards'
+import type { RouteHandle } from './handle'
+
+const crumb = (label: string): RouteHandle => ({ crumb: label })
 
 export const router = createBrowserRouter([
   {
@@ -32,15 +35,32 @@ export const router = createBrowserRouter([
       {
         path: '/',
         element: <RequireRole role="student" />,
+        handle: crumb('بوابة الطالب'),
         children: [
           {
             element: <AppLayout />,
             children: [
-              { index: true, element: <DashboardPage /> },
-              { path: 'profile', element: <ComingSoon title="ملفي الأكاديمي" /> },
-              { path: 'courses', element: <ComingSoon title="المقررات" /> },
-              { path: 'plans', element: <ComingSoon title="التوصيات والخطط" /> },
-              { path: 'career-paths', element: <ComingSoon title="المسارات المهنية" /> },
+              { index: true, element: <DashboardPage />, handle: crumb('الرئيسية') },
+              {
+                path: 'profile',
+                element: <ComingSoon title="الملف الأكاديمي" />,
+                handle: crumb('الملف الأكاديمي'),
+              },
+              {
+                path: 'courses',
+                element: <ComingSoon title="المقررات الدراسية" />,
+                handle: crumb('المقررات الدراسية'),
+              },
+              {
+                path: 'plans',
+                element: <ComingSoon title="التوصيات والخطط" />,
+                handle: crumb('التوصيات والخطط'),
+              },
+              {
+                path: 'career-paths',
+                element: <ComingSoon title="المسارات المهنية" />,
+                handle: crumb('المسارات المهنية'),
+              },
             ],
           },
         ],
@@ -49,15 +69,32 @@ export const router = createBrowserRouter([
       {
         path: 'admin',
         element: <RequireRole role="admin" />,
+        handle: crumb('الإدارة'),
         children: [
           {
             element: <AppLayout />,
             children: [
-              { index: true, element: <AdminHomePage /> },
-              { path: 'students', element: <ComingSoon title="طلبات التسجيل" /> },
-              { path: 'courses', element: <ComingSoon title="إدارة المقررات" /> },
-              { path: 'career-paths', element: <ComingSoon title="إدارة المسارات المهنية" /> },
-              { path: 'evaluations', element: <ComingSoon title="إدارة التقييمات" /> },
+              { index: true, element: <AdminHomePage />, handle: crumb('لوحة التحكم') },
+              {
+                path: 'students',
+                element: <ComingSoon title="طلبات التسجيل" />,
+                handle: crumb('طلبات التسجيل'),
+              },
+              {
+                path: 'courses',
+                element: <ComingSoon title="المقررات الدراسية" />,
+                handle: crumb('المقررات الدراسية'),
+              },
+              {
+                path: 'career-paths',
+                element: <ComingSoon title="المسارات المهنية" />,
+                handle: crumb('المسارات المهنية'),
+              },
+              {
+                path: 'evaluations',
+                element: <ComingSoon title="تقييمات المقررات" />,
+                handle: crumb('تقييمات المقررات'),
+              },
             ],
           },
         ],

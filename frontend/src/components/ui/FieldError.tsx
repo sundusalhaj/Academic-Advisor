@@ -1,3 +1,4 @@
+import { CircleAlert } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 interface FieldErrorProps {
@@ -11,8 +12,9 @@ export function FieldError({ id, message, className }: FieldErrorProps) {
     <p
       id={id}
       aria-live="polite"
-      className={cn('text-sm text-red-600', message ? 'mt-1.5' : 'mt-0', className)}
+      className={cn('flex items-start gap-1 text-[13px] text-red-700', message && 'mt-1', className)}
     >
+      {message && <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />}
       {message}
     </p>
   )

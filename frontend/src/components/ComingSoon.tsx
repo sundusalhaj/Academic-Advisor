@@ -1,4 +1,7 @@
-import { Card, PageHeader } from './ui'
+import { Link } from 'react-router'
+import { useAuth } from '../auth/auth-context'
+import { homePathFor } from '../auth/home'
+import { Badge, buttonClasses, Card, EmptyState, PageHeader } from './ui'
 
 interface ComingSoonProps {
   title: string
@@ -6,16 +9,22 @@ interface ComingSoonProps {
 }
 
 export function ComingSoon({ title, description }: ComingSoonProps) {
+  const { user } = useAuth()
+  const home = user ? homePathFor(user.role) : '/'
+
   return (
     <>
-      <PageHeader title={title} description={description} />
-      <Card className="flex flex-col items-center gap-3 py-12 text-center">
-        <span className="rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
-          قريباً
-        </span>
-        <p className="max-w-md text-slate-600">
-          هذا القسم قيد التطوير وسيتوفر في تحديث قادم.
-        </p>
+      <PageHeader title={title} description={description} actions={<Badge>قيد التطوير</Badge>} />
+      <Card>
+        <EmptyState
+          title="هذا القسم غير متاح حالياً"
+          description="يجري تطوير هذا القسم وسيُتاح في إصدار لاحق من النظام."
+          action={
+            <Link to={home} className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              العودة إلى الرئيسية
+            </Link>
+          }
+        />
       </Card>
     </>
   )
