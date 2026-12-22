@@ -13,3 +13,8 @@ const yearNames = ['الأولى', 'الثانية', 'الثالثة', 'الرا
 export function formatAcademicYear(year: number): string {
   return yearNames[year - 1] ? `السنة ${yearNames[year - 1]}` : `السنة ${year}`
 }
+
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} كيلوبايت`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} ميغابايت`
+}

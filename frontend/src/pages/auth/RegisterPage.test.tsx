@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -85,6 +85,26 @@ describe('RegisterPage', () => {
 
     expect(screen.getByAltText('معاينة صورة البطاقة الجامعية')).toBeInTheDocument()
     expect(screen.getByText('card.png')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /إزالة/ }))
+    expect(screen.queryByAltText('معاينة صورة البطاقة الجامعية')).not.toBeInTheDocument()
+    expect(screen.getByText('لم يتم اختيار ملف')).toBeInTheDocument()
+  })
+
+  it('reports an unsupported card type as soon as it is chosen', async () => {
+    renderPage()
+
+    const input = screen.getByLabelText(/صورة البطاقة الجامعية/)
+    fireEvent.change(input, {
+      target: { files: [new File(['%PDF'], 'card.pdf', { type: 'application/pdf' })] },
+    })
+
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    const describedBy = input.getAttribute('aria-describedby')!.split(' ')
+    expect(describedBy.map((id) => document.getElementById(id)?.textContent).join(' ')).toContain(
+      'يجب أن تكون الصورة بصيغة JPG أو PNG.',
+    )
+    expect(screen.queryByAltText('معاينة صورة البطاقة الجامعية')).not.toBeInTheDocument()
   })
 
   it('shows server validation errors next to their fields', async () => {

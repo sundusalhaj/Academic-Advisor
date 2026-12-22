@@ -1,14 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { FileImage, Trash2 } from 'lucide-react'
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type FormEvent,
-  type ReactNode,
-} from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { register } from '../../api/auth'
 import { parseApiError } from '../../api/errors'
@@ -20,17 +11,16 @@ import {
   CardFooter,
   ErrorSummary,
   FieldError,
+  FilePicker,
   HelpText,
   Input,
   Label,
   Select,
   type ErrorSummaryItem,
 } from '../../components/ui'
-import { cn } from '../../lib/cn'
 import type { PendingState } from './PendingPage'
 import {
   emptyRegisterValues,
-  formatFileSize,
   isAcceptedCardType,
   REGISTER_FIELDS,
   REGISTER_RULES,
@@ -53,7 +43,6 @@ export function RegisterPage() {
   const [generalError, setGeneralError] = useState<string | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const previewRef = useRef<string | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
 
   const baseId = useId()
@@ -115,19 +104,9 @@ export function RegisterPage() {
     setValues((prev) => ({ ...prev, student_card_image: file }))
   }
 
-  function handleCardChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0] ?? null
+  function handleCardChange(file: File | null) {
     setCard(file)
     setFieldError('student_card_image', file ? validateCardImage(file) : undefined)
-  }
-
-  function removeCard() {
-    setCard(null)
-    setFieldError('student_card_image', undefined)
-    if (fileInputRef.current) {
-      fileInputRef.current.value = ''
-      fileInputRef.current.focus()
-    }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -286,54 +265,29 @@ export function RegisterPage() {
             <Label htmlFor={idFor('student_card_image')} required>
               صورة البطاقة الجامعية
             </Label>
-            <input
-              ref={fileInputRef}
+            <FilePicker
               id={idFor('student_card_image')}
               name="student_card_image"
-              type="file"
               accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+              file={card}
               onChange={handleCardChange}
-              aria-invalid={Boolean(errors.student_card_image) || undefined}
-              aria-describedby={describedBy('student_card_image', true)}
+              invalid={Boolean(errors.student_card_image)}
+              describedBy={describedBy('student_card_image', true)}
               required
-              className={cn(
-                'block w-full cursor-pointer rounded-md border bg-white text-[13px] text-gray-600',
-                'file:me-3 file:h-9 file:cursor-pointer file:border-0 file:border-e file:border-gray-300 file:bg-gray-50 file:px-3 file:text-[13px] file:font-medium file:text-gray-800 hover:file:bg-gray-100',
-                'focus:outline-none focus-visible:ring-1',
-                errors.student_card_image
-                  ? 'border-red-600 focus-visible:ring-red-700'
-                  : 'border-gray-300 focus-visible:border-primary-600 focus-visible:ring-primary-600',
-              )}
             />
             <HelpText id={hintIdFor('student_card_image')}>
               صيغة JPG أو PNG، بحجم لا يتجاوز 4 ميغابايت، وتكون البيانات مقروءة.
             </HelpText>
             <FieldError id={errorIdFor('student_card_image')} message={errors.student_card_image} />
 
-            {card && (
-              <div className="mt-3 flex items-center gap-3 rounded-md border border-gray-200 bg-gray-50 p-2.5">
-                {previewUrl ? (
-                  <img
-                    src={previewUrl}
-                    alt="معاينة صورة البطاقة الجامعية"
-                    className="h-16 w-24 shrink-0 rounded border border-gray-200 bg-white object-cover"
-                  />
-                ) : (
-                  <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded border border-gray-200 bg-white text-gray-400">
-                    <FileImage className="size-5" aria-hidden="true" />
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-medium text-gray-900" dir="ltr">
-                    {card.name}
-                  </p>
-                  <p className="text-xs text-gray-500 tabular-nums">{formatFileSize(card.size)}</p>
-                </div>
-                <Button variant="ghost" size="sm" onClick={removeCard}>
-                  <Trash2 className="size-3.5" aria-hidden="true" />
-                  إزالة
-                </Button>
-              </div>
+            {previewUrl && (
+              <figure className="mt-3 inline-block rounded-md border border-gray-200 bg-gray-50 p-1.5">
+                <img
+                  src={previewUrl}
+                  alt="معاينة صورة البطاقة الجامعية"
+                  className="h-28 w-44 rounded border border-gray-200 bg-white object-cover"
+                />
+              </figure>
             )}
           </Section>
 
