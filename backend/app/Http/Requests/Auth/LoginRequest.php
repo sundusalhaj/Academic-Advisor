@@ -11,11 +11,6 @@ class LoginRequest extends FormRequest
         return true;
     }
 
-    /**
-     * `login` is the university ID for students, or the email for admins.
-     *
-     * @return array<string, mixed>
-     */
     public function rules(): array
     {
         return [

@@ -110,10 +110,6 @@ class RegisterTest extends TestCase
             ->assertJsonValidationErrors(['email']);
     }
 
-    /**
-     * @param  array<string, mixed>  $overrides
-     * @return array<string, mixed>
-     */
     private function payload(array $overrides = []): array
     {
         return array_merge([
@@ -126,9 +122,6 @@ class RegisterTest extends TestCase
         ], $overrides);
     }
 
-    /**
-     * A real 1x1 PNG (GD is not available to generate one).
-     */
     private function card(): UploadedFile
     {
         return UploadedFile::fake()->createWithContent(

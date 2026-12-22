@@ -7,9 +7,6 @@ use Illuminate\Database\Seeder;
 
 class SpecializationSeeder extends Seeder
 {
-    /**
-     * The three specializations of the Informatics Engineering faculty.
-     */
     public function run(): void
     {
         $specializations = [

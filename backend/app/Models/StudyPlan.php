@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class StudyPlan extends Model
 {
-    /**
-     * The table only records when the plan was created.
-     */
     public const UPDATED_AT = null;
 
     public const TERM_REGULAR = 'regular';
@@ -21,16 +18,10 @@ class StudyPlan extends Model
 
     protected $primaryKey = 'plan_id';
 
-    /**
-     * @var array<string, mixed>
-     */
     protected $attributes = [
         'term' => self::TERM_REGULAR,
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'user_id',
         'target_semester',
@@ -38,9 +29,6 @@ class StudyPlan extends Model
         'total_credit_hours',
     ];
 
-    /**
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -49,17 +37,11 @@ class StudyPlan extends Model
         ];
     }
 
-    /**
-     * @return BelongsTo<StudentProfile, $this>
-     */
     public function student(): BelongsTo
     {
         return $this->belongsTo(StudentProfile::class, 'user_id', 'user_id');
     }
 
-    /**
-     * @return BelongsToMany<Course, $this>
-     */
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'study_plan_course', 'plan_id', 'course_id');

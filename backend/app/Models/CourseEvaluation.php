@@ -11,9 +11,6 @@ class CourseEvaluation extends Model
 
     protected $primaryKey = 'evaluation_id';
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'user_id',
         'course_id',
@@ -22,9 +19,6 @@ class CourseEvaluation extends Model
         'experience',
     ];
 
-    /**
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -32,17 +26,11 @@ class CourseEvaluation extends Model
         ];
     }
 
-    /**
-     * @return BelongsTo<StudentProfile, $this>
-     */
     public function student(): BelongsTo
     {
         return $this->belongsTo(StudentProfile::class, 'user_id', 'user_id');
     }
 
-    /**
-     * @return BelongsTo<Course, $this>
-     */
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class, 'course_id', 'course_id');

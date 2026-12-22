@@ -6,15 +6,8 @@ use App\Models\User;
 use Exception;
 use Illuminate\Http\JsonResponse;
 
-/**
- * An expected API error with an Arabic message and a machine-readable code,
- * rendered as `{ "message": "...", "code": "...", ...extra }`.
- */
 class ApiException extends Exception
 {
-    /**
-     * @param  array<string, mixed>  $extra
-     */
     public function __construct(
         string $message,
         public readonly string $errorCode,
@@ -29,9 +22,6 @@ class ApiException extends Exception
         return new self('ليس لديك صلاحية للقيام بهذا الإجراء', 'forbidden', 403);
     }
 
-    /**
-     * The account exists but cannot be used yet (pending) or anymore (rejected).
-     */
     public static function accountNotApproved(User $user): self
     {
         return $user->account_status === User::STATUS_REJECTED

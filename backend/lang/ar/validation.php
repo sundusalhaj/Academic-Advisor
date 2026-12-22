@@ -2,16 +2,6 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Validation Language Lines (Arabic)
-    |--------------------------------------------------------------------------
-    |
-    | Default messages for the validation rules used by the API. Messages for
-    | rules that are not listed here fall back to English.
-    |
-    */
-
     'accepted' => 'يجب قبول :attribute.',
     'array' => 'يجب أن يكون :attribute قائمة.',
     'between' => [
@@ -54,12 +44,6 @@ return [
     'unique' => 'قيمة :attribute مستخدمة مسبقاً.',
     'uploaded' => 'فشل رفع :attribute.',
     'url' => 'يجب أن يكون :attribute رابطاً صالحاً.',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Attributes
-    |--------------------------------------------------------------------------
-    */
 
     'attributes' => [
         'login' => 'اسم الدخول',

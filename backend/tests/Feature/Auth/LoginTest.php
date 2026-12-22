@@ -124,10 +124,6 @@ class LoginTest extends TestCase
         $this->withToken($token)->getJson('/api/auth/me')->assertUnauthorized();
     }
 
-    /**
-     * @param  array<string, mixed>  $profile
-     * @param  array<string, mixed>  $account
-     */
     private function student(string $status, array $profile = [], array $account = []): User
     {
         $user = User::factory()->create(['account_status' => $status, ...$account]);

@@ -9,12 +9,6 @@ use Illuminate\Validation\ValidationException;
 
 class AuthenticateUser
 {
-    /**
-     * Check the credentials and return the user, who must be approved.
-     *
-     * @throws ValidationException when the credentials are wrong
-     * @throws ApiException when the account is pending or rejected
-     */
     public function handle(string $login, string $password): User
     {
         $user = $this->findUser($login);
@@ -32,9 +26,6 @@ class AuthenticateUser
         return $user;
     }
 
-    /**
-     * Students sign in with their university ID; admins with their email.
-     */
     private function findUser(string $login): ?User
     {
         return User::query()

@@ -10,11 +10,6 @@ use Throwable;
 
 class RegisterStudent
 {
-    /**
-     * Create a pending student account with its academic profile.
-     *
-     * @param  array{university_id: string, full_name: string, academic_year: int|string, password: string, email?: string|null}  $data
-     */
     public function handle(array $data, UploadedFile $studentCard): User
     {
         $cardPath = $studentCard->store('student-cards', 'public');

@@ -15,9 +15,6 @@ use Illuminate\Http\Response;
 
 class AuthController extends Controller
 {
-    /**
-     * Request a student account. It stays pending until an admin approves it.
-     */
     public function register(RegisterRequest $request, RegisterStudent $registerStudent): JsonResponse
     {
         $user = $registerStudent->handle(
@@ -31,9 +28,6 @@ class AuthController extends Controller
             ->setStatusCode(201);
     }
 
-    /**
-     * Issue an API token to an approved user.
-     */
     public function login(LoginRequest $request, AuthenticateUser $authenticate): JsonResponse
     {
         $user = $authenticate->handle($request->validated('login'), $request->validated('password'));
@@ -46,9 +40,6 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Revoke the token used for this request.
-     */
     public function logout(Request $request): Response
     {
         $request->user()->currentAccessToken()->delete();

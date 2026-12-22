@@ -23,13 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'approved' => EnsureAccountIsApproved::class,
         ]);
 
-        // There is no web login page: guests get a 401 JSON response instead of a redirect.
         $middleware->redirectGuestsTo(fn () => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $isApi = fn (Request $request): bool => $request->is('api/*');
 
-        // API routes always answer in JSON, even without an Accept header.
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $isApi($request) || $request->expectsJson()
         );

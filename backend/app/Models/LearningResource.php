@@ -13,9 +13,6 @@ class LearningResource extends Model
 
     public $timestamps = false;
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'title',
         'resource_type',
@@ -23,17 +20,11 @@ class LearningResource extends Model
         'description',
     ];
 
-    /**
-     * @return BelongsToMany<Skill, $this>
-     */
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'skill_resource', 'resource_id', 'skill_id');
     }
 
-    /**
-     * @return BelongsToMany<Course, $this>
-     */
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'course_resource', 'resource_id', 'course_id');
