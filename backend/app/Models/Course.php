@@ -77,7 +77,10 @@ class Course extends Model
     #[Scope]
     protected function ordered(Builder $query): void
     {
-        $query->orderBy('semester_number')->orderBy('course_code')->orderBy('course_id');
+        $query
+            ->orderBy($query->qualifyColumn('semester_number'))
+            ->orderBy($query->qualifyColumn('course_code'))
+            ->orderBy($query->qualifyColumn('course_id'));
     }
 
     #[Scope]
