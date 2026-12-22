@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             SpecializationSeeder::class,
             CourseSeeder::class,
+            CoursePrerequisiteSeeder::class,
         ]);
     }
 }
