@@ -20,5 +20,6 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('specializations', [SpecializationController::class, 'index']);
     Route::get('courses', [CourseController::class, 'index']);
+    Route::get('courses/graph', [CourseController::class, 'graph']);
     Route::get('courses/{course}', [CourseController::class, 'show'])->whereNumber('course');
 });
