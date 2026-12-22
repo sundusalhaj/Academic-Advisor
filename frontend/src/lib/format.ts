@@ -49,3 +49,7 @@ export const formatCourseCount = (count: number) =>
 
 export const formatHourCount = (count: number) =>
   formatCount(count, { one: 'ساعة واحدة', two: 'ساعتان', few: 'ساعات', many: 'ساعة', other: 'ساعة' })
+
+export function formatPercent(value: number): string {
+  return `${Number(value.toFixed(1))}%`
+}

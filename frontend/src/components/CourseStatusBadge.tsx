@@ -17,8 +17,8 @@ export function CourseStatusBadge({ status }: { status: CourseStatus | null | un
 export function CourseCode({ code }: { code: string | null }) {
   if (!code) return <span className="text-gray-400">—</span>
   return (
-    <span dir="ltr" className="font-mono text-xs text-gray-700">
-      {code}
+    <span className="font-mono text-xs text-gray-700">
+      <bdi dir="ltr">{code}</bdi>
     </span>
   )
 }
