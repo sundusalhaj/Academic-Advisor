@@ -11,6 +11,8 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 import { CourseDetailPage } from '../pages/student/courses/CourseDetailPage'
 import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
+import { ProfileLayout } from '../pages/student/profile/ProfileLayout'
+import { ProfilePage } from '../pages/student/profile/ProfilePage'
 import { GuestOnly, RequireRole } from './guards'
 import type { RouteHandle } from './handle'
 
@@ -45,8 +47,9 @@ export const router = createBrowserRouter([
               { index: true, element: <DashboardPage />, handle: crumb('الرئيسية') },
               {
                 path: 'profile',
-                element: <ComingSoon title="الملف الأكاديمي" />,
+                element: <ProfileLayout />,
                 handle: crumb('الملف الأكاديمي'),
+                children: [{ index: true, element: <ProfilePage /> }],
               },
               {
                 path: 'courses',

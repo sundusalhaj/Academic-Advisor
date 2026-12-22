@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { register } from '../../api/auth'
 import { parseApiError } from '../../api/errors'
@@ -12,6 +12,7 @@ import {
   ErrorSummary,
   FieldError,
   FilePicker,
+  FormSection,
   HelpText,
   Input,
   Label,
@@ -148,7 +149,7 @@ export function RegisterPage() {
         {generalError && <Alert variant="error">{generalError}</Alert>}
 
         <Card>
-          <Section
+          <FormSection
             title="البيانات الأكاديمية"
             description="كما تظهر في سجلات الجامعة وعلى البطاقة الجامعية."
           >
@@ -203,9 +204,9 @@ export function RegisterPage() {
                 <FieldError id={errorIdFor('full_name')} message={errors.full_name} />
               </div>
             </div>
-          </Section>
+          </FormSection>
 
-          <Section title="بيانات الدخول" description="تُستخدم لتسجيل الدخول إلى النظام بعد تفعيل الحساب.">
+          <FormSection title="بيانات الدخول" description="تُستخدم لتسجيل الدخول إلى النظام بعد تفعيل الحساب.">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Label htmlFor={idFor('email')} optional>
@@ -256,9 +257,9 @@ export function RegisterPage() {
                 />
               </div>
             </div>
-          </Section>
+          </FormSection>
 
-          <Section
+          <FormSection
             title="التحقق من الهوية"
             description="تُستخدم صورة البطاقة للتحقق من أنك طالب في الجامعة، ولا تظهر لبقية المستخدمين."
           >
@@ -289,7 +290,7 @@ export function RegisterPage() {
                 />
               </figure>
             )}
-          </Section>
+          </FormSection>
 
           <CardFooter className="justify-between">
             <p className="text-[13px] text-gray-600">
@@ -304,33 +305,6 @@ export function RegisterPage() {
           </CardFooter>
         </Card>
       </form>
-    </div>
-  )
-}
-
-function Section({
-  title,
-  description,
-  children,
-}: {
-  title: string
-  description?: string
-  children: ReactNode
-}) {
-  const headingId = useId()
-  return (
-    <div
-      role="group"
-      aria-labelledby={headingId}
-      className="grid gap-4 border-t border-gray-200 px-5 py-5 first:border-t-0 md:grid-cols-[180px_minmax(0,1fr)] md:gap-6"
-    >
-      <div>
-        <h2 id={headingId} className="text-sm font-semibold text-gray-900">
-          {title}
-        </h2>
-        {description && <p className="mt-1 text-xs leading-relaxed text-gray-500">{description}</p>}
-      </div>
-      <div>{children}</div>
     </div>
   )
 }
