@@ -34,6 +34,11 @@ class ApiException extends Exception
         return new self('يرجى استكمال بياناتك الأكاديمية أولاً', 'profile_incomplete', 409, ['missing' => $missing]);
     }
 
+    public static function noEligibleCourses(): self
+    {
+        return new self('لا توجد مقررات متاحة لإضافتها إلى الخطة حالياً', 'no_eligible_courses', 409);
+    }
+
     public function render(): JsonResponse
     {
         return response()->json([

@@ -231,7 +231,13 @@ Returns `{ data: User }`.
 
 **201:** `{ data: StudyPlan }`.
 
+**409:**
+- `code: "profile_incomplete"` with `missing`, as for the recommendations.
+- `code: "no_eligible_courses"`, when `course_ids` is omitted and there is no course to fill the plan with. No plan is saved.
+
 ### Saved plans
+
+`max_credit_hours` is not stored with the plan. It is computed from the plan's `term` and the student's **current** GPA, so it can later be lower than `total_credit_hours`.
 
 | Endpoint | Response |
 |---|---|

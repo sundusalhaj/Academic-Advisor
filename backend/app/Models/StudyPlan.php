@@ -16,6 +16,8 @@ class StudyPlan extends Model
 
     public const TERMS = [self::TERM_REGULAR, self::TERM_SUMMER];
 
+    public const LAST_SEMESTER = 10;
+
     protected $table = 'study_plan';
 
     protected $primaryKey = 'plan_id';
@@ -46,6 +48,6 @@ class StudyPlan extends Model
 
     public function courses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class, 'study_plan_course', 'plan_id', 'course_id');
+        return $this->belongsToMany(Course::class, 'study_plan_course', 'plan_id', 'course_id')->ordered();
     }
 }

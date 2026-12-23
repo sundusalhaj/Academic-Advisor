@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\SpecializationController;
 use App\Http\Controllers\Api\Student\CourseController as StudentCourseController;
+use App\Http\Controllers\Api\Student\PlanController;
 use App\Http\Controllers\Api\Student\ProfileController;
 use App\Http\Controllers\Api\Student\RecommendationController;
 use Illuminate\Support\Facades\Route;
@@ -37,4 +38,6 @@ Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student
     Route::delete('courses/{course}', [StudentCourseController::class, 'destroy'])->whereNumber('course');
 
     Route::get('recommendations', [RecommendationController::class, 'index']);
+
+    Route::post('plans', [PlanController::class, 'store']);
 });
