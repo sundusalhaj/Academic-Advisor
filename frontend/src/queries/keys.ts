@@ -1,5 +1,5 @@
 import { cleanCourseFilters } from '../api/catalog'
-import type { CourseFilters } from '../api/types'
+import type { CourseFilters, Term } from '../api/types'
 
 export const queryKeys = {
   specializations: ['specializations'] as const,
@@ -16,5 +16,13 @@ export const queryKeys = {
     all: ['student'] as const,
     profile: () => [...queryKeys.student.all, 'profile'] as const,
     courses: () => [...queryKeys.student.all, 'courses'] as const,
+    recommendations: {
+      all: () => [...queryKeys.student.all, 'recommendations'] as const,
+      term: (term: Term) => [...queryKeys.student.recommendations.all(), term] as const,
+    },
+    plans: {
+      list: () => [...queryKeys.student.all, 'plans', 'list'] as const,
+      detail: (id: number) => [...queryKeys.student.all, 'plans', 'detail', id] as const,
+    },
   },
 }

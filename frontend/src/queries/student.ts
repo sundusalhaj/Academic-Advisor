@@ -29,6 +29,7 @@ export function useUpdateProfile() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: meQueryKey }),
         queryClient.invalidateQueries({ queryKey: queryKeys.courses.graphs() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.student.recommendations.all() }),
       ])
     },
   })
@@ -38,6 +39,7 @@ function invalidateCourseStatus(queryClient: QueryClient) {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: queryKeys.courses.details() }),
     queryClient.invalidateQueries({ queryKey: queryKeys.courses.graphs() }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.student.recommendations.all() }),
   ])
 }
 
