@@ -66,6 +66,8 @@ return [
         'courses.*.grade' => 'العلامة',
         'status' => 'الحالة',
         'grade' => 'العلامة',
+        'course_ids' => 'المقررات',
+        'course_ids.*' => 'المقرر',
         'term' => 'نوع الفصل',
         'target_semester' => 'الفصل المستهدف',
     ],

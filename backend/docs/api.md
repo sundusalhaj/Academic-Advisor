@@ -225,7 +225,14 @@ Returns `{ data: User }`.
 
 **If `course_ids` is omitted,** the server auto-fills from the recommendations in order. It adds each course that still fits under `max_credit_hours`, skipping any that would exceed it.
 
-**If `course_ids` is given,** each course must be in the current recommendations, and the total must be ≤ `max_credit_hours`. Otherwise it returns 422.
+**If `course_ids` is given,** each course must be in the current recommendations, and the total must be ≤ `max_credit_hours`. Otherwise it returns 422:
+
+| Problem | Error key |
+|---|---|
+| A course is unknown or not in the recommendations | `course_ids.{index}` |
+| The same course is sent twice | `course_ids.{index}` |
+| The total is over the limit | `course_ids` |
+| The list is empty | `course_ids` |
 
 **`target_semester` default:** the highest `semester_number` among passed courses + 1, capped at 10.
 

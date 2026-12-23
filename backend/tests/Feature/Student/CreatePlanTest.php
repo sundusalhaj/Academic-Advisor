@@ -179,4 +179,105 @@ class CreatePlanTest extends TestCase
             ->assertJsonPath('errors.target_semester.0', 'يجب أن تكون قيمة الفصل المستهدف بين 1 و 10.')
             ->assertJsonPath('errors.term.0', 'قيمة نوع الفصل غير صالحة.');
     }
+
+    public function test_a_plan_can_hold_chosen_courses(): void
+    {
+        $this->courseFor($this->student, ['course_code' => 'A']);
+        $second = $this->courseFor($this->student, ['course_code' => 'B', 'credit_hours' => 4]);
+        $third = $this->courseFor($this->student, ['course_code' => 'C', 'credit_hours' => 2]);
+
+        $this->postJson(self::URL, ['course_ids' => [$third->course_id, $second->course_id]])
+            ->assertCreated()
+            ->assertJsonPath('data.total_credit_hours', 6)
+            ->assertJsonPath('data.courses.*.id', [$second->course_id, $third->course_id]);
+    }
+
+    public function test_a_failed_course_can_be_chosen_again(): void
+    {
+        $course = $this->courseFor($this->student);
+        $this->failCourse($this->student, $course);
+
+        $this->postJson(self::URL, ['course_ids' => [$course->course_id]])
+            ->assertCreated()
+            ->assertJsonPath('data.courses.*.id', [$course->course_id]);
+    }
+
+    #[DataProvider('limits')]
+    public function test_chosen_courses_may_reach_the_limit_but_not_exceed_it(string $term, float $gpa, int $limit): void
+    {
+        $this->student->update(['gpa' => $gpa]);
+        $ids = [];
+        foreach (range(1, $limit / 3) as $ignored) {
+            $ids[] = $this->courseFor($this->student, ['credit_hours' => 3])->course_id;
+        }
+        $extra = $this->courseFor($this->student, ['credit_hours' => 1]);
+
+        $this->postJson(self::URL, ['term' => $term, 'course_ids' => [...$ids, $extra->course_id]])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.course_ids.0', 'مجموع الساعات المختارة ('.($limit + 1).") يتجاوز الحد الأعلى المسموح ({$limit}).");
+        $this->assertDatabaseCount('study_plan', 0);
+
+        $this->postJson(self::URL, ['term' => $term, 'course_ids' => $ids])
+            ->assertCreated()
+            ->assertJsonPath('data.total_credit_hours', $limit);
+    }
+
+    public function test_courses_that_are_not_eligible_are_rejected(): void
+    {
+        $eligible = $this->courseFor($this->student);
+        $failed = $this->courseFor($this->student);
+        $this->failCourse($this->student, $failed);
+        $locked = $this->courseFor($this->student, ['course_name' => 'فيزياء'], [$failed]);
+        $passed = $this->courseFor($this->student, ['course_name' => 'كيمياء']);
+        $this->passCourse($this->student, $passed);
+        $foreign = Course::factory()->create(['course_name' => 'شبكات']);
+
+        $response = $this->postJson(self::URL, ['course_ids' => [
+            $eligible->course_id, $locked->course_id, $passed->course_id, $foreign->course_id, 999999,
+        ]])->assertUnprocessable();
+
+        $this->assertSame([
+            'course_ids.1' => ['لا يمكن إضافة مقرر «فيزياء» لأنه ليس ضمن المقررات المتاحة لك حالياً.'],
+            'course_ids.2' => ['لا يمكن إضافة مقرر «كيمياء» لأنه ليس ضمن المقررات المتاحة لك حالياً.'],
+            'course_ids.3' => ['لا يمكن إضافة مقرر «شبكات» لأنه ليس ضمن المقررات المتاحة لك حالياً.'],
+            'course_ids.4' => ['المقرر المحدد غير موجود.'],
+        ], $response->json('errors'));
+        $this->assertDatabaseCount('study_plan', 0);
+    }
+
+    public function test_duplicate_courses_are_rejected(): void
+    {
+        $course = $this->courseFor($this->student);
+
+        $response = $this->postJson(self::URL, ['course_ids' => [$course->course_id, $course->course_id]])
+            ->assertUnprocessable();
+
+        $this->assertSame(['لا يمكن اختيار المقرر نفسه أكثر من مرة.'], $response->json('errors')['course_ids.1']);
+        $this->assertDatabaseCount('study_plan', 0);
+    }
+
+    public function test_an_empty_or_malformed_course_list_is_rejected(): void
+    {
+        $this->courseFor($this->student);
+
+        $this->postJson(self::URL, ['course_ids' => []])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.course_ids.0', 'يجب اختيار مقرر واحد على الأقل.');
+        $this->postJson(self::URL, ['course_ids' => 'abc'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.course_ids.0', 'يجب أن يكون المقررات قائمة.');
+        $this->postJson(self::URL, ['course_ids' => null])->assertUnprocessable();
+        $this->postJson(self::URL, ['course_ids' => ['x']])->assertUnprocessable()->assertJsonValidationErrors(['course_ids.0']);
+        $this->assertDatabaseCount('study_plan', 0);
+    }
+
+    public function test_chosen_courses_also_need_a_complete_profile(): void
+    {
+        $course = $this->courseFor($this->student);
+        $this->student->completedCourses()->detach();
+
+        $this->postJson(self::URL, ['course_ids' => [$course->course_id]])
+            ->assertConflict()
+            ->assertJsonPath('missing', ['completed_courses']);
+    }
 }
