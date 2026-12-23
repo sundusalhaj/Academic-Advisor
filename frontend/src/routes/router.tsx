@@ -11,6 +11,8 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 import { CourseDetailPage } from '../pages/student/courses/CourseDetailPage'
 import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
+import { PlanDetailPage } from '../pages/student/plans/PlanDetailPage'
+import { PlansPage } from '../pages/student/plans/PlansPage'
 import { CompletedCoursesPage } from '../pages/student/profile/CompletedCoursesPage'
 import { ProfileLayout } from '../pages/student/profile/ProfileLayout'
 import { ProfilePage } from '../pages/student/profile/ProfilePage'
@@ -71,13 +73,11 @@ export const router = createBrowserRouter([
               },
               {
                 path: 'plans',
-                element: (
-                  <ComingSoon
-                    title="الخطة الدراسية"
-                    description="إنشاء خطة للفصل القادم ضمن الحد الأعلى للساعات، وحفظ الخطط السابقة."
-                  />
-                ),
                 handle: crumb('الخطة الدراسية'),
+                children: [
+                  { index: true, element: <PlansPage /> },
+                  { path: ':planId', element: <PlanDetailPage />, handle: crumb('تفاصيل الخطة') },
+                ],
               },
               {
                 path: 'career-paths',
