@@ -250,7 +250,7 @@ Returns `{ data: User }`.
 |---|---|
 | `GET /api/student/plans` | `{ data: StudyPlan[] }`, newest first |
 | `GET /api/student/plans/{id}` | `{ data: StudyPlan }`. Returns 404 if the plan isn't the student's own |
-| `DELETE /api/student/plans/{id}` | 204 |
+| `DELETE /api/student/plans/{id}` | 204. Returns 404 if the plan isn't the student's own |
 
 ## 5. Career paths and evaluations (batch 4)
 

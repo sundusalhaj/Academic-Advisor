@@ -39,5 +39,8 @@ Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student
 
     Route::get('recommendations', [RecommendationController::class, 'index']);
 
+    Route::get('plans', [PlanController::class, 'index']);
     Route::post('plans', [PlanController::class, 'store']);
+    Route::get('plans/{plan}', [PlanController::class, 'show'])->whereNumber('plan');
+    Route::delete('plans/{plan}', [PlanController::class, 'destroy'])->whereNumber('plan');
 });
