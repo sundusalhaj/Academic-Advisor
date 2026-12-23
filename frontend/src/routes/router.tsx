@@ -11,6 +11,7 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 import { CourseDetailPage } from '../pages/student/courses/CourseDetailPage'
 import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
+import { CompletedCoursesPage } from '../pages/student/profile/CompletedCoursesPage'
 import { ProfileLayout } from '../pages/student/profile/ProfileLayout'
 import { ProfilePage } from '../pages/student/profile/ProfilePage'
 import { GuestOnly, RequireRole } from './guards'
@@ -49,7 +50,10 @@ export const router = createBrowserRouter([
                 path: 'profile',
                 element: <ProfileLayout />,
                 handle: crumb('الملف الأكاديمي'),
-                children: [{ index: true, element: <ProfilePage /> }],
+                children: [
+                  { index: true, element: <ProfilePage /> },
+                  { path: 'courses', element: <CompletedCoursesPage />, handle: crumb('المقررات المنجزة') },
+                ],
               },
               {
                 path: 'courses',

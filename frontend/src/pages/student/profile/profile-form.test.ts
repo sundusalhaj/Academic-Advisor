@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { User } from '../../../api/types'
+import { normalizeDigits } from '../../../lib/digits'
 import {
   isProfileDirty,
-  normalizeDigits,
   profileValuesFrom,
   toProfilePayload,
   validateGpa,

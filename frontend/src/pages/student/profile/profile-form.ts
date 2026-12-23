@@ -1,4 +1,5 @@
 import type { UpdateProfilePayload, User } from '../../../api/types'
+import { normalizeDigits } from '../../../lib/digits'
 
 export const PROFILE_RULES = {
   fullNameMax: 100,
@@ -28,14 +29,6 @@ export function profileValuesFrom(user: User): ProfileFormValues {
     gpa: profile?.gpa != null ? profile.gpa.toFixed(2) : '',
     specialization_id: profile?.specialization ? String(profile.specialization.id) : '',
   }
-}
-
-export function normalizeDigits(value: string): string {
-  return value
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[٫,]/g, '.')
-    .trim()
 }
 
 export function validateGpa(raw: string): string | undefined {

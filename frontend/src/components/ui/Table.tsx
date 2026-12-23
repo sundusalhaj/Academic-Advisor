@@ -27,11 +27,16 @@ export function Th({ numeric, className, ...props }: ThHTMLAttributes<HTMLTableC
   )
 }
 
-export function Td({ numeric, className, ...props }: TdHTMLAttributes<HTMLTableCellElement> & CellProps) {
+interface TdProps extends TdHTMLAttributes<HTMLTableCellElement>, CellProps {
+  compact?: boolean
+}
+
+export function Td({ numeric, compact, className, ...props }: TdProps) {
   return (
     <td
       className={cn(
-        'border-b border-gray-100 px-4 py-2.5 align-middle text-gray-800',
+        'border-b border-gray-100 px-4 align-middle text-gray-800',
+        compact ? 'py-1.5' : 'py-2.5',
         numeric && 'text-center tabular-nums',
         className,
       )}

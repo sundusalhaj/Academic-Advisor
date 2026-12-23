@@ -2,7 +2,10 @@ import { NavLink, Outlet } from 'react-router'
 import { PageHeader } from '../../../components/ui'
 import { cn } from '../../../lib/cn'
 
-const tabs = [{ to: '/profile', label: 'البيانات الأساسية', end: true }]
+const tabs = [
+  { to: '/profile', label: 'البيانات الأساسية', end: true },
+  { to: '/profile/courses', label: 'المقررات المنجزة', end: false },
+]
 
 export function ProfileLayout() {
   return (
