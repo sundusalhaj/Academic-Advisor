@@ -273,6 +273,10 @@ Returns `{ data: User }`.
 - Allowed only if the student has `passed` that course. Otherwise it returns 409 `code: "course_not_passed"`.
 - Each student has one evaluation per course.
 
+**`relevance_level` scale:** 3 = أساسي (core), 2 = مهم (important), 1 = مفيد (useful).
+
+**After a course stops being passed** (the student edits their record), an existing evaluation is kept, but it can no longer be edited until the course is passed again.
+
 ## 6. Admin (batch 5)
 
 ### Students
