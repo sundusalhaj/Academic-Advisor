@@ -14,6 +14,8 @@ class StudyPlan extends Model
 
     public const TERM_SUMMER = 'summer';
 
+    public const TERMS = [self::TERM_REGULAR, self::TERM_SUMMER];
+
     protected $table = 'study_plan';
 
     protected $primaryKey = 'plan_id';

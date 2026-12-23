@@ -29,6 +29,11 @@ class ApiException extends Exception
             : new self('حسابك بانتظار موافقة المدير', 'account_pending', 403);
     }
 
+    public static function profileIncomplete(array $missing): self
+    {
+        return new self('يرجى استكمال بياناتك الأكاديمية أولاً', 'profile_incomplete', 409, ['missing' => $missing]);
+    }
+
     public function render(): JsonResponse
     {
         return response()->json([

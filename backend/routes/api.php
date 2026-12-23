@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\SpecializationController;
 use App\Http\Controllers\Api\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Api\Student\ProfileController;
+use App\Http\Controllers\Api\Student\RecommendationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -34,4 +35,6 @@ Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student
     Route::put('courses', [StudentCourseController::class, 'replace']);
     Route::put('courses/{course}', [StudentCourseController::class, 'update'])->whereNumber('course');
     Route::delete('courses/{course}', [StudentCourseController::class, 'destroy'])->whereNumber('course');
+
+    Route::get('recommendations', [RecommendationController::class, 'index']);
 });

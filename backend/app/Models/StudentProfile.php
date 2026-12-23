@@ -62,6 +62,15 @@ class StudentProfile extends Model
             ->withTimestamps(createdAt: false, updatedAt: 'updated_at');
     }
 
+    public function missingAcademicData(): array
+    {
+        return array_keys(array_filter([
+            'gpa' => $this->gpa === null,
+            'specialization' => $this->specialization_id === null,
+            'completed_courses' => $this->completedCourses()->doesntExist(),
+        ]));
+    }
+
     public function courseEvaluations(): HasMany
     {
         return $this->hasMany(CourseEvaluation::class, 'user_id', 'user_id');

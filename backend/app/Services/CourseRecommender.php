@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\ApiException;
 use App\Models\Course;
 use App\Models\StudentCourse;
 use App\Models\StudentProfile;
@@ -15,6 +16,10 @@ class CourseRecommender
 
     public function recommend(StudentProfile $student): Collection
     {
+        if ($missing = $student->missingAcademicData()) {
+            throw ApiException::profileIncomplete($missing);
+        }
+
         $courses = $this->eligibleCourses($student);
         $relevance = $this->relevanceLevels($student);
         $statistics = $this->statistics->forCourses($courses->modelKeys());
