@@ -234,7 +234,7 @@ function Editor({ courses, records, specializationName }: EditorProps) {
               </p>
             </div>
           </div>
-          <Table aria-label="المقررات المنجزة">
+          <Table className="min-w-[760px]" aria-label="المقررات المنجزة">
             <thead>
               <tr>
                 <Th className="w-28">الرمز</Th>

@@ -132,7 +132,10 @@ export function CoursesPage() {
     }
 
     return (
-      <Table aria-label={specializationName ? `مقررات اختصاص ${specializationName}` : 'المقررات الدراسية'}>
+      <Table
+        className="min-w-[640px]"
+        aria-label={specializationName ? `مقررات اختصاص ${specializationName}` : 'المقررات الدراسية'}
+      >
         <thead>
           <tr>
             <Th className="w-32">الرمز</Th>
@@ -286,15 +289,17 @@ export function CoursesPage() {
             </Select>
           </div>
 
-          <div className="flex h-9 items-center gap-2">
-            {filtered && (
-              <Button variant="ghost" size="sm" onClick={clearFilters}>
-                <X className="size-4" aria-hidden="true" />
-                مسح
-              </Button>
-            )}
-            {courses.isFetching && courses.data && <Spinner label="جارٍ تحديث النتائج" />}
-          </div>
+          {(filtered || (courses.isFetching && courses.data)) && (
+            <div className="flex h-9 items-center gap-2">
+              {filtered && (
+                <Button variant="ghost" size="sm" onClick={clearFilters}>
+                  <X className="size-4" aria-hidden="true" />
+                  مسح
+                </Button>
+              )}
+              {courses.isFetching && courses.data && <Spinner label="جارٍ تحديث النتائج" />}
+            </div>
+          )}
         </div>
 
         {renderBody()}
