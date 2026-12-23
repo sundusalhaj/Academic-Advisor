@@ -36,7 +36,7 @@ export const navigation: Record<Role, NavGroup[]> = {
       items: [
         { to: '/profile', label: 'الملف الأكاديمي', icon: UserRound },
         { to: '/courses', label: 'المقررات الدراسية', icon: BookOpen },
-        { to: '/recommendations', label: 'المقررات التالية', icon: ListChecks, soon: true },
+        { to: '/recommendations', label: 'المقررات التالية', icon: ListChecks },
         { to: '/plans', label: 'الخطة الدراسية', icon: CalendarDays, soon: true },
       ],
     },

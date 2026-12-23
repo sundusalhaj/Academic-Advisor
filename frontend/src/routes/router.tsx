@@ -14,6 +14,7 @@ import { DashboardPage } from '../pages/student/DashboardPage'
 import { CompletedCoursesPage } from '../pages/student/profile/CompletedCoursesPage'
 import { ProfileLayout } from '../pages/student/profile/ProfileLayout'
 import { ProfilePage } from '../pages/student/profile/ProfilePage'
+import { RecommendationsPage } from '../pages/student/recommendations/RecommendationsPage'
 import { GuestOnly, RequireRole } from './guards'
 import type { RouteHandle } from './handle'
 
@@ -65,12 +66,7 @@ export const router = createBrowserRouter([
               },
               {
                 path: 'recommendations',
-                element: (
-                  <ComingSoon
-                    title="المقررات التالية"
-                    description="المقررات التي يمكنك التسجيل فيها بعد استيفاء متطلباتها السابقة."
-                  />
-                ),
+                element: <RecommendationsPage />,
                 handle: crumb('المقررات التالية'),
               },
               {
