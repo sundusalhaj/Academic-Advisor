@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  CalendarDays,
   House,
   LayoutDashboard,
   ListChecks,
@@ -35,7 +36,8 @@ export const navigation: Record<Role, NavGroup[]> = {
       items: [
         { to: '/profile', label: 'الملف الأكاديمي', icon: UserRound },
         { to: '/courses', label: 'المقررات الدراسية', icon: BookOpen },
-        { to: '/plans', label: 'التوصيات والخطط', icon: ListChecks, soon: true },
+        { to: '/recommendations', label: 'المقررات التالية', icon: ListChecks, soon: true },
+        { to: '/plans', label: 'الخطة الدراسية', icon: CalendarDays, soon: true },
       ],
     },
     {

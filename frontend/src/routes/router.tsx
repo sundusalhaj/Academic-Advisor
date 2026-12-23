@@ -64,9 +64,24 @@ export const router = createBrowserRouter([
                 ],
               },
               {
+                path: 'recommendations',
+                element: (
+                  <ComingSoon
+                    title="المقررات التالية"
+                    description="المقررات التي يمكنك التسجيل فيها بعد استيفاء متطلباتها السابقة."
+                  />
+                ),
+                handle: crumb('المقررات التالية'),
+              },
+              {
                 path: 'plans',
-                element: <ComingSoon title="التوصيات والخطط" />,
-                handle: crumb('التوصيات والخطط'),
+                element: (
+                  <ComingSoon
+                    title="الخطة الدراسية"
+                    description="إنشاء خطة للفصل القادم ضمن الحد الأعلى للساعات، وحفظ الخطط السابقة."
+                  />
+                ),
+                handle: crumb('الخطة الدراسية'),
               },
               {
                 path: 'career-paths',
