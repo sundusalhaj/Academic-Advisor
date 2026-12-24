@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { parseApiError } from '../../../api/errors'
 import type { User } from '../../../api/types'
 import { QueryError } from '../../../components/QueryError'
@@ -18,6 +19,7 @@ import {
   type ErrorSummaryItem,
 } from '../../../components/ui'
 import { formatAcademicYear } from '../../../lib/format'
+import { useCareerPaths } from '../../../queries/career-paths'
 import { useSpecializations } from '../../../queries/catalog'
 import { useProfile, useUpdateProfile } from '../../../queries/student'
 import {
@@ -59,6 +61,7 @@ function ProfileForm({ user }: { user: User }) {
   const [saved, setSaved] = useState(false)
   const summaryRef = useRef<HTMLDivElement>(null)
   const specializations = useSpecializations()
+  const careerPaths = useCareerPaths()
   const mutation = useUpdateProfile()
 
   const baseId = useId()
@@ -258,6 +261,51 @@ function ProfileForm({ user }: { user: User }) {
                 )}
               </HelpText>
               <FieldError id={errorIdFor('specialization_id')} message={errors.specialization_id} />
+            </div>
+
+            <div className="sm:col-span-2">
+              <Label htmlFor={idFor('career_path_id')} optional>
+                المسار المهني
+              </Label>
+              <Select
+                {...fieldProps('career_path_id', true)}
+                disabled={!careerPaths.data}
+                onChange={(event) => update('career_path_id', event.target.value)}
+              >
+                {!careerPaths.data ? (
+                  <option value={values.career_path_id}>
+                    {careerPaths.isError ? 'تعذّر تحميل المسارات المهنية' : 'جارٍ التحميل…'}
+                  </option>
+                ) : (
+                  <>
+                    <option value="">بلا مسار مهني</option>
+                    {careerPaths.data.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </>
+                )}
+              </Select>
+              <HelpText id={hintIdFor('career_path_id')}>
+                {careerPaths.isError ? (
+                  <button
+                    type="button"
+                    className="font-medium text-primary-700 underline underline-offset-2"
+                    onClick={() => void careerPaths.refetch()}
+                  >
+                    إعادة تحميل قائمة المسارات المهنية
+                  </button>
+                ) : (
+                  <>
+                    يقدّم المقررات الأكثر ارتباطاً به ضمن الفصل نفسه في المقررات التالية.{' '}
+                    <Link to="/career-paths" className="font-medium text-primary-700 hover:underline">
+                      تصفّح المسارات المهنية
+                    </Link>
+                  </>
+                )}
+              </HelpText>
+              <FieldError id={errorIdFor('career_path_id')} message={errors.career_path_id} />
             </div>
           </div>
         </FormSection>

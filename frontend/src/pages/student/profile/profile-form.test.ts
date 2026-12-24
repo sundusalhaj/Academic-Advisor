@@ -10,7 +10,13 @@ import {
   type ProfileFormValues,
 } from './profile-form'
 
-const valid: ProfileFormValues = { full_name: 'سارة أحمد', academic_year: '3', gpa: '3.25', specialization_id: '2' }
+const valid: ProfileFormValues = {
+  full_name: 'سارة أحمد',
+  academic_year: '3',
+  gpa: '3.25',
+  specialization_id: '2',
+  career_path_id: '4',
+}
 const optional = { gpaRequired: false, specializationRequired: false }
 
 describe('validateGpa', () => {
@@ -68,11 +74,20 @@ describe('profile payload', () => {
       academic_year: 3,
       gpa: 3.5,
       specialization_id: 2,
+      career_path_id: 4,
     })
     expect(toProfilePayload({ ...valid, gpa: '', specialization_id: '' })).toEqual({
       full_name: 'سارة أحمد',
       academic_year: 3,
+      career_path_id: 4,
     })
+  })
+
+  it('sends null to clear the career path, which counts as a change', () => {
+    const cleared = { ...valid, career_path_id: '' }
+    expect(validateProfile(cleared, { gpaRequired: true, specializationRequired: true })).toEqual({})
+    expect(toProfilePayload(cleared).career_path_id).toBeNull()
+    expect(isProfileDirty(cleared, valid)).toBe(true)
   })
 
   it('reads the form values from the user', () => {
@@ -89,6 +104,7 @@ describe('profile payload', () => {
       academic_year: '2',
       gpa: '3.50',
       specialization_id: '1',
+      career_path_id: '',
     })
   })
 

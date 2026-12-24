@@ -14,12 +14,13 @@ export interface ProfileFormValues {
   academic_year: string
   gpa: string
   specialization_id: string
+  career_path_id: string
 }
 
 export type ProfileField = keyof ProfileFormValues
 export type ProfileErrors = Partial<Record<ProfileField, string>>
 
-export const PROFILE_FIELDS: ProfileField[] = ['full_name', 'academic_year', 'gpa', 'specialization_id']
+export const PROFILE_FIELDS: ProfileField[] = ['full_name', 'academic_year', 'gpa', 'specialization_id', 'career_path_id']
 
 export function profileValuesFrom(user: User): ProfileFormValues {
   const profile = user.profile
@@ -28,6 +29,7 @@ export function profileValuesFrom(user: User): ProfileFormValues {
     academic_year: profile ? String(profile.academic_year) : '',
     gpa: profile?.gpa != null ? profile.gpa.toFixed(2) : '',
     specialization_id: profile?.specialization ? String(profile.specialization.id) : '',
+    career_path_id: profile?.career_path ? String(profile.career_path.id) : '',
   }
 }
 
@@ -81,6 +83,7 @@ export function toProfilePayload(values: ProfileFormValues): UpdateProfilePayloa
     academic_year: Number(values.academic_year),
     ...(gpa ? { gpa: Number(gpa) } : {}),
     ...(values.specialization_id ? { specialization_id: Number(values.specialization_id) } : {}),
+    career_path_id: values.career_path_id ? Number(values.career_path_id) : null,
   }
 }
 
