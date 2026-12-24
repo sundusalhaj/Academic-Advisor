@@ -137,7 +137,12 @@ export function CourseDetailPage() {
               <ul className="divide-y divide-gray-100">
                 {data.career_paths.map((path) => (
                   <li key={path.id} className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px]">
-                    <span className="text-gray-800">{path.name}</span>
+                    <Link
+                      to={`/career-paths/${path.id}`}
+                      className="font-medium text-gray-900 hover:text-primary-700 hover:underline"
+                    >
+                      {path.name}
+                    </Link>
                     <RelevanceBadge level={path.relevance_level} />
                   </li>
                 ))}

@@ -42,7 +42,7 @@ export const navigation: Record<Role, NavGroup[]> = {
     },
     {
       label: 'المستقبل المهني',
-      items: [{ to: '/career-paths', label: 'المسارات المهنية', icon: Route, soon: true }],
+      items: [{ to: '/career-paths', label: 'المسارات المهنية', icon: Route }],
     },
   ],
   admin: [

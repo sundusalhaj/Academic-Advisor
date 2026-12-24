@@ -8,6 +8,8 @@ import { PendingPage } from '../pages/auth/PendingPage'
 import { RegisterPage } from '../pages/auth/RegisterPage'
 import { ErrorPage } from '../pages/ErrorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { CareerPathDetailPage } from '../pages/student/career-paths/CareerPathDetailPage'
+import { CareerPathsPage } from '../pages/student/career-paths/CareerPathsPage'
 import { CourseDetailPage } from '../pages/student/courses/CourseDetailPage'
 import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
@@ -83,8 +85,11 @@ export const router = createBrowserRouter([
               },
               {
                 path: 'career-paths',
-                element: <ComingSoon title="المسارات المهنية" />,
                 handle: crumb('المسارات المهنية'),
+                children: [
+                  { index: true, element: <CareerPathsPage /> },
+                  { path: ':pathId', element: <CareerPathDetailPage />, handle: crumb('تفاصيل المسار') },
+                ],
               },
             ],
           },

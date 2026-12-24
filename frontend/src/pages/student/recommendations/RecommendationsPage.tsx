@@ -159,6 +159,16 @@ function OrderExplanation() {
       </ol>
       <p className="border-t border-gray-100 px-5 py-2.5 text-xs text-gray-500">
         تعني العلامة «—» أن المقرر غير مرتبط بمسارك المهني أو أنه لم يُقيَّم بعد.
+        {!careerPath && (
+          <>
+            {' '}
+            لم تختر مساراً مهنياً بعد:{' '}
+            <Link to="/career-paths" className="font-medium text-primary-700 hover:underline">
+              تصفّح المسارات المهنية
+            </Link>
+            .
+          </>
+        )}
       </p>
     </Card>
   )
