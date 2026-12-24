@@ -63,6 +63,21 @@ describe('PlansPage', () => {
 })
 
 describe('PlanDetailPage', () => {
+  it('shows a plan above the current limit as a normal plan', async () => {
+    const saved = { ...newest, total_credit_hours: 18, max_credit_hours: 12 }
+    vi.mocked(getPlans).mockResolvedValue([saved])
+    vi.mocked(getPlan).mockResolvedValue(saved)
+    const { user } = renderAt('/plans')
+
+    expect(await screen.findByText('(الحد حالياً 12)')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'الفصل الخامس' }))
+
+    expect(await screen.findByText('الحد الأعلى حالياً')).toBeInTheDocument()
+    expect(screen.getByText('12 ساعة')).toBeInTheDocument()
+    expect(screen.getByText(/عندما كان الحد أعلى/)).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('deletes the plan only after confirmation, then returns to the list', async () => {
     const { user, router } = renderAt('/plans/7')
 

@@ -153,8 +153,13 @@ function PlanDetails({ plan }: { plan: StudyPlan }) {
             <InfoRow label="نوع الفصل">{termLabels[plan.term]}</InfoRow>
             <InfoRow label="عدد المقررات">{formatCourseCount(plan.courses.length)}</InfoRow>
             <InfoRow label="مجموع الساعات">{formatHourCount(plan.total_credit_hours)}</InfoRow>
-            <InfoRow label="الحد الأعلى عند الحفظ">{formatHourCount(plan.max_credit_hours)}</InfoRow>
+            <InfoRow label="الحد الأعلى حالياً">{formatHourCount(plan.max_credit_hours)}</InfoRow>
           </dl>
+          {plan.total_credit_hours > plan.max_credit_hours && (
+            <p className="border-t border-gray-100 px-5 py-2.5 text-xs leading-relaxed text-gray-500">
+              يُحسب الحد الأعلى من معدلك الحالي، وقد حُفظت هذه الخطة عندما كان الحد أعلى.
+            </p>
+          )}
         </Card>
       </div>
 

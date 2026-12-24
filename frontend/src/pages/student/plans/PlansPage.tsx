@@ -65,7 +65,7 @@ function PlansTable({ plans }: { plans: StudyPlan[] }) {
           <Th numeric className="w-28">
             عدد المقررات
           </Th>
-          <Th numeric className="w-32">
+          <Th numeric className="w-40">
             الساعات
           </Th>
         </tr>
@@ -90,7 +90,12 @@ function PlansTable({ plans }: { plans: StudyPlan[] }) {
             <Td className="whitespace-nowrap tabular-nums">{formatDate(plan.created_at)}</Td>
             <Td numeric>{plan.courses.length}</Td>
             <Td numeric>
-              {plan.total_credit_hours} <span className="text-gray-500">من {plan.max_credit_hours}</span>
+              {plan.total_credit_hours}{' '}
+              <span className="text-gray-500">
+                {plan.total_credit_hours > plan.max_credit_hours
+                  ? `(الحد حالياً ${plan.max_credit_hours})`
+                  : `من ${plan.max_credit_hours}`}
+              </span>
             </Td>
           </tr>
         ))}
