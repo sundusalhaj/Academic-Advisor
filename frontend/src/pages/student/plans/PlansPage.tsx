@@ -1,10 +1,18 @@
+import { Plus } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import type { StudyPlan } from '../../../api/types'
 import { QueryError } from '../../../components/QueryError'
-import { Card, EmptyState, PageHeader, Skeleton, Table, Td, Th } from '../../../components/ui'
+import { buttonClasses, Card, EmptyState, PageHeader, Skeleton, Table, Td, Th } from '../../../components/ui'
 import { formatDate, formatSemester } from '../../../lib/format'
 import { termLabels } from '../../../lib/terms'
 import { usePlans } from '../../../queries/plans'
+
+const newPlanLink = (
+  <Link to="/plans/new" className={buttonClasses({ size: 'sm' })}>
+    <Plus className="size-4" aria-hidden="true" />
+    خطة جديدة
+  </Link>
+)
 
 export function PlansPage() {
   const plans = usePlans()
@@ -26,6 +34,7 @@ export function PlansPage() {
         <EmptyState
           title="لا توجد خطط محفوظة"
           description="تظهر هنا الخطط التي تحفظها للفصول القادمة مع مقرراتها وساعاتها."
+          action={newPlanLink}
         />
       )
     }
@@ -34,7 +43,11 @@ export function PlansPage() {
 
   return (
     <>
-      <PageHeader title="الخطة الدراسية" description="خططك المحفوظة للفصول القادمة، من الأحدث إلى الأقدم." />
+      <PageHeader
+        title="الخطة الدراسية"
+        description="خططك المحفوظة للفصول القادمة، من الأحدث إلى الأقدم."
+        actions={plans.data?.length === 0 ? undefined : newPlanLink}
+      />
       <Card>{renderBody()}</Card>
     </>
   )

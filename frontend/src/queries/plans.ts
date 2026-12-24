@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { parseApiError } from '../api/errors'
 import { createPlan, deletePlan, getPlan, getPlans, getRecommendations } from '../api/plans'
 import type { CreatePlanPayload, StudyPlan, Term } from '../api/types'
 import { queryKeys } from './keys'
@@ -30,7 +31,9 @@ export function useCreatePlan() {
       queryClient.setQueryData(queryKeys.student.plans.detail(plan.id), plan)
       await queryClient.invalidateQueries({ queryKey: queryKeys.student.plans.list() })
     },
-    onError: () => {
+    onError: (error) => {
+      const { status } = parseApiError(error)
+      if (status !== 409 && status !== 422) return
       void queryClient.invalidateQueries({ queryKey: queryKeys.student.recommendations.all() })
     },
   })

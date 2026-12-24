@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import type { Recommendations } from '../../../api/types'
 import { useAuth } from '../../../auth/auth-context'
 import { CourseCode } from '../../../components/CourseStatusBadge'
-import { Card, CardHeader, PageHeader, SegmentedControl, Table, Td, Th } from '../../../components/ui'
+import { buttonClasses, Card, CardHeader, PageHeader, SegmentedControl, Table, Td, Th } from '../../../components/ui'
 import { sumCreditHours } from '../../../lib/courses'
 import { formatHourCount, formatSemester } from '../../../lib/format'
 import { termOptions } from '../../../lib/terms'
@@ -14,6 +14,7 @@ export function RecommendationsPage() {
   const [term, setTerm] = useTermParam()
   const recommendations = useRecommendations(term)
   const { data } = recommendations
+  const hasCourses = !recommendations.isError && data !== undefined && data.courses.length > 0
 
   function renderBody() {
     if (recommendations.isError) {
@@ -35,6 +36,16 @@ export function RecommendationsPage() {
       <PageHeader
         title="المقررات التالية"
         description="المقررات التي استوفيت متطلباتها السابقة ولم تنجح فيها بعد، من خطة اختصاصك."
+        actions={
+          hasCourses && (
+            <Link
+              to={term === 'summer' ? '/plans/new?term=summer' : '/plans/new'}
+              className={buttonClasses({ size: 'sm' })}
+            >
+              إنشاء خطة من هذه المقررات
+            </Link>
+          )
+        }
       />
 
       <Card>
@@ -50,7 +61,7 @@ export function RecommendationsPage() {
         {renderBody()}
       </Card>
 
-      {data && !recommendations.isError && data.courses.length > 0 && <OrderExplanation />}
+      {hasCourses && <OrderExplanation />}
     </>
   )
 }

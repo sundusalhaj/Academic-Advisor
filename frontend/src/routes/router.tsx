@@ -11,6 +11,7 @@ import { NotFoundPage } from '../pages/NotFoundPage'
 import { CourseDetailPage } from '../pages/student/courses/CourseDetailPage'
 import { CoursesPage } from '../pages/student/courses/CoursesPage'
 import { DashboardPage } from '../pages/student/DashboardPage'
+import { PlanBuilderPage } from '../pages/student/plans/PlanBuilderPage'
 import { PlanDetailPage } from '../pages/student/plans/PlanDetailPage'
 import { PlansPage } from '../pages/student/plans/PlansPage'
 import { CompletedCoursesPage } from '../pages/student/profile/CompletedCoursesPage'
@@ -76,6 +77,7 @@ export const router = createBrowserRouter([
                 handle: crumb('الخطة الدراسية'),
                 children: [
                   { index: true, element: <PlansPage /> },
+                  { path: 'new', element: <PlanBuilderPage />, handle: crumb('خطة جديدة') },
                   { path: ':planId', element: <PlanDetailPage />, handle: crumb('تفاصيل الخطة') },
                 ],
               },
