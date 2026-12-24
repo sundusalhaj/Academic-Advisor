@@ -44,6 +44,17 @@ class ApiException extends Exception
         return new self('يمكنك تقييم المقررات التي نجحت بها فقط', 'course_not_passed', 409);
     }
 
+    public static function inUse(string $name, array $usage, array $labels): self
+    {
+        $details = implode('، ', array_map(
+            fn (string $label, int $count) => "{$label} ({$count})",
+            $labels,
+            $usage,
+        ));
+
+        return new self("لا يمكن حذف {$name} لوجود بيانات مرتبطة به: {$details}.", 'in_use', 409, ['usage' => $usage]);
+    }
+
     public function render(): JsonResponse
     {
         return response()->json([

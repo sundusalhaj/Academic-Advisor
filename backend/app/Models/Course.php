@@ -74,6 +74,11 @@ class Course extends Model
         return $this->hasMany(CourseEvaluation::class, 'course_id', 'course_id');
     }
 
+    public function studyPlans(): BelongsToMany
+    {
+        return $this->belongsToMany(StudyPlan::class, 'study_plan_course', 'course_id', 'plan_id');
+    }
+
     #[Scope]
     protected function ordered(Builder $query): void
     {

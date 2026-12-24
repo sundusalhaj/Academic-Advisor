@@ -7,6 +7,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -22,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
             'approved' => EnsureAccountIsApproved::class,
         ]);
+
+        $middleware->prependToPriorityList(SubstituteBindings::class, EnsureUserHasRole::class);
+        $middleware->prependToPriorityList(SubstituteBindings::class, EnsureAccountIsApproved::class);
 
         $middleware->redirectGuestsTo(fn () => null);
     })

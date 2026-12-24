@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\CourseController as AdminCourseController;
+use App\Http\Controllers\Api\Admin\SpecializationController as AdminSpecializationController;
 use App\Http\Controllers\Api\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CareerPathController;
@@ -60,4 +62,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::get('students', [AdminStudentController::class, 'index']);
     Route::post('students/{student}/approve', [AdminStudentController::class, 'approve'])->whereNumber('student');
     Route::post('students/{student}/reject', [AdminStudentController::class, 'reject'])->whereNumber('student');
+
+    Route::apiResource('courses', AdminCourseController::class)->whereNumber('course');
+    Route::apiResource('specializations', AdminSpecializationController::class)->whereNumber('specialization');
 });
