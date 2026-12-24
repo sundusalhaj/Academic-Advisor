@@ -19,9 +19,12 @@ export interface SegmentOption<T extends string> {
 interface SegmentedControlProps<T extends string> {
   name: string
   legend: string
-  value: T
+  value: T | null
   options: SegmentOption<T>[]
   onChange: (value: T) => void
+  id?: string
+  invalid?: boolean
+  describedBy?: string
   className?: string
 }
 
@@ -31,15 +34,26 @@ export function SegmentedControl<T extends string>({
   value,
   options,
   onChange,
+  id,
+  invalid = false,
+  describedBy,
   className,
 }: SegmentedControlProps<T>) {
   return (
-    <fieldset className={cn('inline-flex rounded-md border border-gray-300 bg-white p-0.5', className)}>
+    <fieldset
+      aria-describedby={describedBy}
+      className={cn(
+        'inline-flex rounded-md border bg-white p-0.5',
+        invalid ? 'border-red-600' : 'border-gray-300',
+        className,
+      )}
+    >
       <legend className="sr-only">{legend}</legend>
-      {options.map((option) => (
+      {options.map((option, index) => (
         <label key={option.value} className="relative" title={option.title}>
           <input
             type="radio"
+            id={index === 0 ? id : undefined}
             name={name}
             value={option.value}
             checked={value === option.value}

@@ -2,21 +2,18 @@ import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { parseApiError } from '../../../api/errors'
-import type { Course, CourseDetail, CourseStatus, Difficulty, EvaluationStats, LearningResource } from '../../../api/types'
+import type { Course, CourseDetail, CourseStatus, LearningResource } from '../../../api/types'
 import { CourseCode, CourseStatusBadge } from '../../../components/CourseStatusBadge'
 import { QueryError } from '../../../components/QueryError'
 import { RelevanceBadge } from '../../../components/RelevanceBadge'
 import { ResourceList } from '../../../components/ResourceList'
 import { Badge, buttonClasses, Card, CardHeader, EmptyState, PageHeader, Skeleton } from '../../../components/ui'
 import { indexByCourse } from '../../../lib/courses'
-import { formatCount, formatHourCount, formatPercent, formatSemester } from '../../../lib/format'
+import { formatHourCount, formatSemester } from '../../../lib/format'
 import { useCourse } from '../../../queries/catalog'
 import { useStudentCourses } from '../../../queries/student'
-
-const difficultyLabels: Record<Difficulty, string> = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' }
-const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
-
-const evaluationForms = { one: 'تقييم واحد', two: 'تقييمين', few: 'تقييمات', many: 'تقييماً', other: 'تقييم' }
+import { EvaluationsPanel } from './EvaluationsPanel'
+import { MyEvaluationPanel } from './MyEvaluationPanel'
 
 const backLink = (
   <Link to="/courses" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
@@ -96,7 +93,8 @@ export function CourseDetailPage() {
           </Card>
 
           <ResourcesPanel resources={data.resources} />
-          <EvaluationsPanel stats={data.evaluation_stats} />
+          <EvaluationsPanel course={data} />
+          <MyEvaluationPanel key={data.id} course={data} />
         </div>
 
         <div className="space-y-5">
@@ -256,52 +254,6 @@ function ResourcesPanel({ resources }: { resources: LearningResource[] }) {
         <ResourceList resources={resources} />
       ) : (
         <PanelEmpty>لا توجد مصادر تعلم مرتبطة بهذا المقرر بعد.</PanelEmpty>
-      )}
-    </Card>
-  )
-}
-
-function EvaluationsPanel({ stats }: { stats: EvaluationStats }) {
-  return (
-    <Card>
-      <CardHeader
-        title="تقييمات الطلاب"
-        description={stats.count > 0 ? `بناءً على ${formatCount(stats.count, evaluationForms)}.` : undefined}
-      />
-      {stats.count === 0 ? (
-        <PanelEmpty>لا توجد تقييمات بعد.</PanelEmpty>
-      ) : (
-        <div className="grid gap-5 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
-          <div>
-            <p className="mb-2 text-xs font-semibold text-gray-600">مستوى الصعوبة</p>
-            <ul className="space-y-2">
-              {DIFFICULTIES.map((level) => (
-                <li key={level} className="grid grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] items-center gap-3 text-[13px]">
-                  <span className="text-gray-700">{difficultyLabels[level]}</span>
-                  <span className="relative h-2 overflow-hidden rounded-sm bg-gray-100" aria-hidden="true">
-                    <span
-                      className="absolute inset-y-0 start-0 bg-primary-600"
-                      style={{ width: `${Math.min(100, Math.max(0, stats.difficulty[level]))}%` }}
-                    />
-                  </span>
-                  <span className="text-end text-gray-900 tabular-nums">{formatPercent(stats.difficulty[level])}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <dl className="space-y-3 border-gray-200 sm:border-s sm:ps-5">
-            <div>
-              <dt className="text-xs text-gray-500">نسبة من يوصون به</dt>
-              <dd className="mt-0.5 text-xl font-semibold text-gray-900 tabular-nums">
-                {stats.recommended_percentage !== null ? formatPercent(stats.recommended_percentage) : '—'}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-gray-500">عدد التقييمات</dt>
-              <dd className="mt-0.5 text-xl font-semibold text-gray-900 tabular-nums">{stats.count}</dd>
-            </div>
-          </dl>
-        </div>
       )}
     </Card>
   )

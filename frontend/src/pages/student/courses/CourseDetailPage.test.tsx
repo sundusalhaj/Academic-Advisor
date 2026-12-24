@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getCourse } from '../../../api/catalog'
+import { getCourseEvaluations } from '../../../api/evaluations'
 import { getStudentCourses } from '../../../api/student'
 import type { CourseDetail } from '../../../api/types'
 import { httpError } from '../../../test/axios'
@@ -8,6 +9,7 @@ import { makeCourse, renderRoutes } from '../../../test/render'
 import { CourseDetailPage } from './CourseDetailPage'
 
 vi.mock('../../../api/catalog', () => ({ getCourse: vi.fn() }))
+vi.mock('../../../api/evaluations')
 vi.mock('../../../api/student', () => ({ getStudentCourses: vi.fn() }))
 
 const math1 = makeCourse(1, 1, 3, 'رياضيات 1')
@@ -36,6 +38,10 @@ function renderPage(path = '/courses/3') {
 describe('CourseDetailPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(getCourseEvaluations).mockResolvedValue({
+      stats: { count: 0, difficulty: { easy: 0, medium: 0, hard: 0 }, recommended_percentage: null },
+      items: [],
+    })
     vi.mocked(getStudentCourses).mockResolvedValue([
       { course: math1, status: 'passed', grade: 75, updated_at: '' },
     ])
@@ -62,6 +68,10 @@ describe('CourseDetailPage', () => {
   })
 
   it('renders resources, career paths and evaluation stats when present', async () => {
+    vi.mocked(getCourseEvaluations).mockResolvedValue({
+      stats: { count: 14, difficulty: { easy: 21.4, medium: 57.1, hard: 21.5 }, recommended_percentage: 85.7 },
+      items: [],
+    })
     vi.mocked(getCourse).mockResolvedValue(
       detail({
         my_status: 'passed',

@@ -9,6 +9,7 @@ export const queryKeys = {
     list: (filters: CourseFilters = {}) => [...queryKeys.courses.lists(), cleanCourseFilters(filters)] as const,
     details: () => [...queryKeys.courses.all, 'detail'] as const,
     detail: (id: number) => [...queryKeys.courses.details(), id] as const,
+    evaluations: (id: number) => [...queryKeys.courses.all, 'evaluations', id] as const,
     graphs: () => [...queryKeys.courses.all, 'graph'] as const,
     graph: (specializationId?: number) => [...queryKeys.courses.graphs(), specializationId ?? 'default'] as const,
   },
