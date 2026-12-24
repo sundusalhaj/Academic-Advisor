@@ -1,11 +1,12 @@
-import { ChevronLeft, Circle, CircleCheck } from 'lucide-react'
+import { CalendarDays, ChevronLeft, Circle, CircleCheck, ListChecks, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../../auth/auth-context'
 import { QueryError } from '../../components/QueryError'
 import { Badge, Card, CardHeader, PageHeader, Skeleton } from '../../components/ui'
 import { cn } from '../../lib/cn'
-import { formatAcademicYear, formatDate } from '../../lib/format'
+import { formatAcademicYear, formatDate, formatHourCount, formatSemester } from '../../lib/format'
+import { usePlans } from '../../queries/plans'
 import { useStudentCourses } from '../../queries/student'
 import { summarize } from './profile/completed-courses'
 
@@ -14,6 +15,7 @@ const NOT_SET = 'غير محدد'
 export function DashboardPage() {
   const { user } = useAuth()
   const records = useStudentCourses()
+  const plans = usePlans()
   const profile = user?.profile
   if (!user || !profile) return null
 
@@ -57,6 +59,7 @@ export function DashboardPage() {
       action: records.data && records.data.length > 0 ? 'تعديل' : 'إدخال المقررات',
     },
   ]
+  const latestPlan = plans.data?.[0]
   const doneCount = checklist.filter((item) => item.done).length
 
   return (
@@ -111,6 +114,30 @@ export function DashboardPage() {
           </div>
         </Card>
       </div>
+
+      <Card className="mb-5">
+        <CardHeader title="التخطيط للفصل القادم" />
+        <ul className="divide-y divide-gray-100">
+          <PlanningItem
+            icon={ListChecks}
+            label="المقررات التالية"
+            detail="المقررات التي استوفيت متطلباتها السابقة، مرتبة بحسب الأولوية."
+            to="/recommendations"
+            action="عرض المقررات"
+          />
+          <PlanningItem
+            icon={CalendarDays}
+            label="الخطة الدراسية"
+            detail={
+              latestPlan
+                ? `آخر خطة محفوظة: ${formatSemester(latestPlan.target_semester)}، ${formatHourCount(latestPlan.total_credit_hours)}، بتاريخ ${formatDate(latestPlan.created_at)}.`
+                : 'اختيار مقررات الفصل القادم ضمن الحد الأعلى للساعات وحفظها.'
+            }
+            to={latestPlan ? '/plans' : '/plans/new'}
+            action={latestPlan ? 'عرض الخطط' : 'إنشاء خطة'}
+          />
+        </ul>
+      </Card>
 
       <Card>
         <CardHeader
@@ -174,6 +201,33 @@ function ChecklistItem({ label, done, detail, to, action }: ChecklistItemProps) 
           'inline-flex shrink-0 items-center gap-1 text-[13px] font-medium hover:underline',
           done ? 'text-gray-600' : 'text-primary-700',
         )}
+      >
+        {action}
+        <ChevronLeft className="size-4" aria-hidden="true" />
+      </Link>
+    </li>
+  )
+}
+
+interface PlanningItemProps {
+  icon: LucideIcon
+  label: string
+  detail: string
+  to: string
+  action: string
+}
+
+function PlanningItem({ icon: Icon, label, detail, to, action }: PlanningItemProps) {
+  return (
+    <li className="flex items-center gap-3 px-5 py-3">
+      <Icon className="size-4 shrink-0 text-primary-700" aria-hidden="true" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium text-gray-900">{label}</p>
+        <p className="text-xs text-gray-500">{detail}</p>
+      </div>
+      <Link
+        to={to}
+        className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-primary-700 hover:underline"
       >
         {action}
         <ChevronLeft className="size-4" aria-hidden="true" />
