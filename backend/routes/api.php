@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CareerPathController;
 use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\EvaluationController;
 use App\Http\Controllers\Api\SpecializationController;
 use App\Http\Controllers\Api\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Api\Student\PlanController;
@@ -27,6 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('courses', [CourseController::class, 'index']);
     Route::get('courses/graph', [CourseController::class, 'graph']);
     Route::get('courses/{course}', [CourseController::class, 'show'])->whereNumber('course');
+    Route::get('courses/{course}/evaluations', [EvaluationController::class, 'index'])->whereNumber('course');
 
     Route::get('career-paths', [CareerPathController::class, 'index']);
     Route::get('career-paths/{careerPath}', [CareerPathController::class, 'show'])->whereNumber('careerPath');
