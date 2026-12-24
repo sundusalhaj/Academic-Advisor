@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CourseEvaluation extends Model
 {
+    public const DIFFICULTIES = ['easy', 'medium', 'hard'];
+
+    public const MAX_EXPERIENCE_LENGTH = 1000;
+
     protected $table = 'course_evaluation';
 
     protected $primaryKey = 'evaluation_id';

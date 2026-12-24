@@ -39,6 +39,11 @@ class ApiException extends Exception
         return new self('لا توجد مقررات متاحة لإضافتها إلى الخطة حالياً', 'no_eligible_courses', 409);
     }
 
+    public static function courseNotPassed(): self
+    {
+        return new self('يمكنك تقييم المقررات التي نجحت بها فقط', 'course_not_passed', 409);
+    }
+
     public function render(): JsonResponse
     {
         return response()->json([

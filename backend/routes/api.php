@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\EvaluationController;
 use App\Http\Controllers\Api\SpecializationController;
 use App\Http\Controllers\Api\Student\CourseController as StudentCourseController;
+use App\Http\Controllers\Api\Student\EvaluationController as StudentEvaluationController;
 use App\Http\Controllers\Api\Student\PlanController;
 use App\Http\Controllers\Api\Student\ProfileController;
 use App\Http\Controllers\Api\Student\RecommendationController;
@@ -42,6 +43,9 @@ Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student
     Route::put('courses', [StudentCourseController::class, 'replace']);
     Route::put('courses/{course}', [StudentCourseController::class, 'update'])->whereNumber('course');
     Route::delete('courses/{course}', [StudentCourseController::class, 'destroy'])->whereNumber('course');
+
+    Route::put('courses/{course}/evaluation', [StudentEvaluationController::class, 'update'])->whereNumber('course');
+    Route::delete('courses/{course}/evaluation', [StudentEvaluationController::class, 'destroy'])->whereNumber('course');
 
     Route::get('recommendations', [RecommendationController::class, 'index']);
 

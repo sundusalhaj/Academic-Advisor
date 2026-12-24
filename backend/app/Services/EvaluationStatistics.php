@@ -6,8 +6,6 @@ use App\Models\CourseEvaluation;
 
 class EvaluationStatistics
 {
-    private const DIFFICULTIES = ['easy', 'medium', 'hard'];
-
     public function forCourse(int $courseId): array
     {
         return $this->forCourses([$courseId])[$courseId];
@@ -41,7 +39,7 @@ class EvaluationStatistics
         $percentage = fn ($value): float => $count > 0 ? round(((int) $value) * 100 / $count, 1) : 0.0;
 
         $difficulty = [];
-        foreach (self::DIFFICULTIES as $level) {
+        foreach (CourseEvaluation::DIFFICULTIES as $level) {
             $difficulty[$level] = $percentage($row->{$level} ?? 0);
         }
 

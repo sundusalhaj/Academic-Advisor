@@ -62,6 +62,14 @@ class StudentProfile extends Model
             ->withTimestamps(createdAt: false, updatedAt: 'updated_at');
     }
 
+    public function hasPassed(Course $course): bool
+    {
+        return $this->completedCourses()
+            ->whereKey($course->course_id)
+            ->wherePivot('status', StudentCourse::STATUS_PASSED)
+            ->exists();
+    }
+
     public function missingAcademicData(): array
     {
         return array_keys(array_filter([

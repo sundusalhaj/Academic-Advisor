@@ -70,6 +70,8 @@ return [
         'course_ids.*' => 'المقرر',
         'term' => 'نوع الفصل',
         'target_semester' => 'الفصل المستهدف',
+        'difficulty' => 'مستوى الصعوبة',
+        'experience' => 'وصف التجربة',
     ],
 
 ];
