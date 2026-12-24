@@ -277,6 +277,11 @@ Returns `{ data: User }`.
 
 **After a course stops being passed** (the student edits their record), an existing evaluation is kept, but it can no longer be edited until the course is passed again.
 
+**Details:**
+- `experience` is trimmed, at most 1000 characters; blank becomes null. `PUT` replaces the whole evaluation (omitting `experience` clears it) and always returns 200.
+- `DELETE` returns 404 when there is no evaluation, and works even if the course is no longer passed.
+- Path courses are ordered by relevance (highest first), then semester, then code.
+
 ## 6. Admin (batch 5)
 
 ### Students
@@ -304,3 +309,33 @@ Returns `{ data: User }`.
 | `GET /api/admin/evaluations?course_id=` | `{ data: (Evaluation & { course: Course; student: { id, full_name, university_id } })[] }` |
 | `DELETE /api/admin/evaluations/{id}` | 204 |
 | `GET /api/admin/dashboard` | `{ data: { students: { pending, approved, rejected }, courses, evaluations, plans } }` |
+
+### Admin rules
+
+**Access:** every `/api/admin/*` route needs an admin token; a student gets 403.
+
+**Students**
+- Ordered newest first. Optional `search` matches the name or university ID. `status` is optional.
+- Approve works from `pending` or `rejected`, reject from `pending` or `approved`. Repeating the current state is a no-op returning 200.
+- Rejecting revokes all of the student's tokens. An id that is not a student gives 404.
+
+**CRUD responses**
+- `index` and `show` return the entity in its shared shape plus the extra fields above, so an edit form needs no second request. `store` returns 201 and `update` 200, both `{ data: <same shape as show> }`. `destroy` returns 204.
+- `index` also returns usage counts: `students_count` for specializations and career paths, `skills_count` and `courses_count` for career paths, `career_paths_count` for skills.
+- `PUT` sends the whole record. Relation arrays replace the stored ones; an omitted relation array is left as it is.
+
+**Validation (422)**
+- Names are required and unique; `course_code` is unique but may be null. `credit_hours` 1-6, `semester_number` 1-10.
+- Resource `url` must be `http` or `https`. `resource_type` is one of the shared values.
+- `relevance_level` is 1, 2 or 3. `step_order` values are distinct; the server stores them as 1..n in the order given.
+- A course cannot be its own prerequisite, and prerequisites cannot form a cycle (error key `prerequisite_ids`).
+
+**Deleting a record in use:** 409 `code: "in_use"` with a clear Arabic message and `usage: { <relation>: count }` (non-zero counts only). Nothing is deleted.
+
+| Record | Blocked by (`usage` keys) |
+|---|---|
+| Course | `students`, `plans`, `evaluations`, `prerequisite_for` |
+| Specialization | `students`, `courses` |
+| Career path | `students` |
+| Skill | `career_paths` |
+| Resource | never blocked; its links are removed |
