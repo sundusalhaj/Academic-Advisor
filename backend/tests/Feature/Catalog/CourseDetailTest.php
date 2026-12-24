@@ -49,9 +49,7 @@ class CourseDetailTest extends TestCase
             ->assertJsonPath('data.name', 'خوارزميات وبنى المعطيات')
             ->assertJsonPath('data.credit_hours', 3)
             ->assertJsonPath('data.semester_number', 5)
-            ->assertJsonCount(3, 'data.specializations')
-            ->assertJsonPath('data.resources', [])
-            ->assertJsonPath('data.career_paths', []);
+            ->assertJsonCount(3, 'data.specializations');
 
         $this->assertSame(['RQFE1'], collect($response->json('data.prerequisites'))->pluck('code')->all());
         $this->assertSame(['RQITC625', 'RQITC628', 'RQITC837'], collect($response->json('data.dependents'))->pluck('code')->all());
@@ -138,15 +136,39 @@ class CourseDetailTest extends TestCase
             ->assertJsonPath('data.my_evaluation.is_mine', true);
     }
 
+    public function test_a_course_without_links_has_empty_lists(): void
+    {
+        Sanctum::actingAs(User::factory()->admin()->create());
+
+        $this->getJson('/api/courses/'.$this->course('RQF105')->course_id)
+            ->assertOk()
+            ->assertJsonPath('data.resources', [])
+            ->assertJsonPath('data.career_paths', []);
+    }
+
+    public function test_the_seeded_career_paths_are_listed_most_relevant_first(): void
+    {
+        Sanctum::actingAs(User::factory()->admin()->create());
+
+        $response = $this->getJson('/api/courses/'.$this->course('RQITC625')->course_id)->assertOk();
+
+        $this->assertSame([
+            ['تطوير الواجهات الخلفية (Backend)', 3],
+            ['تحليل البيانات', 3],
+            ['تطوير تطبيقات الموبايل', 2],
+            ['تطوير الواجهات الأمامية (Frontend)', 1],
+        ], array_map(fn (array $path) => [$path['name'], $path['relevance_level']], $response->json('data.career_paths')));
+    }
+
     public function test_linked_resources_and_career_paths_are_listed(): void
     {
         Sanctum::actingAs(User::factory()->admin()->create());
-        $course = $this->course('RQITC625');
+        $course = $this->course('RQF105');
         $resource = LearningResource::create(['title' => 'SQL', 'resource_type' => 'video', 'url' => 'https://example.com/sql']);
         $course->resources()->attach($resource);
         $low = CareerPath::create(['path_name' => 'Frontend', 'description' => 'UI']);
         $high = CareerPath::create(['path_name' => 'Backend', 'description' => 'Server side']);
-        $course->careerPaths()->attach([$low->career_path_id => ['relevance_level' => 2], $high->career_path_id => ['relevance_level' => 5]]);
+        $course->careerPaths()->attach([$low->career_path_id => ['relevance_level' => 2], $high->career_path_id => ['relevance_level' => 3]]);
 
         $this->getJson("/api/courses/{$course->course_id}")
             ->assertOk()
@@ -158,7 +180,7 @@ class CourseDetailTest extends TestCase
                 'description' => null,
             ])
             ->assertJsonPath('data.career_paths', [
-                ['id' => $high->career_path_id, 'name' => 'Backend', 'relevance_level' => 5],
+                ['id' => $high->career_path_id, 'name' => 'Backend', 'relevance_level' => 3],
                 ['id' => $low->career_path_id, 'name' => 'Frontend', 'relevance_level' => 2],
             ]);
     }

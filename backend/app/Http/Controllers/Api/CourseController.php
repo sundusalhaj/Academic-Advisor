@@ -42,8 +42,8 @@ class CourseController extends Controller
             'prerequisites' => fn (BelongsToMany $query) => $query->ordered(),
             'dependents' => fn (BelongsToMany $query) => $query->ordered(),
             'specializations' => fn (BelongsToMany $query) => $query->orderBy('specialization.specialization_id'),
-            'resources',
-            'careerPaths' => fn (BelongsToMany $query) => $query->orderByPivot('relevance_level', 'desc'),
+            'resources' => fn (BelongsToMany $query) => $query->orderBy('learning_resource.resource_id'),
+            'careerPaths' => fn (BelongsToMany $query) => $query->orderByPivot('relevance_level', 'desc')->orderBy('career_path.career_path_id'),
             'students' => fn (BelongsToMany $query) => $query->where('student_profile.user_id', $studentId),
             'evaluations' => fn (HasMany $query) => $query->where('user_id', $studentId),
         ]);
