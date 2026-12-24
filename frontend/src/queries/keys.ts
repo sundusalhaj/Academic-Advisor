@@ -12,6 +12,11 @@ export const queryKeys = {
     graphs: () => [...queryKeys.courses.all, 'graph'] as const,
     graph: (specializationId?: number) => [...queryKeys.courses.graphs(), specializationId ?? 'default'] as const,
   },
+  careerPaths: {
+    all: ['career-paths'] as const,
+    list: () => [...queryKeys.careerPaths.all, 'list'] as const,
+    detail: (id: number) => [...queryKeys.careerPaths.all, 'detail', id] as const,
+  },
   student: {
     all: ['student'] as const,
     profile: () => [...queryKeys.student.all, 'profile'] as const,

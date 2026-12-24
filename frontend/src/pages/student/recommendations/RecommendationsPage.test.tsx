@@ -19,7 +19,7 @@ describe('RecommendationsPage', () => {
     vi.mocked(getRecommendations).mockResolvedValue({
       max_credit_hours: 18,
       courses: [
-        { course: makeCourse(9, 3, 3, 'خوارزميات'), relevance_level: 5, recommended_percentage: 85.71 },
+        { course: makeCourse(9, 3, 3, 'خوارزميات'), relevance_level: 3, recommended_percentage: 85.71 },
         { course: makeCourse(4, 3, 3, 'شبكات'), relevance_level: null, recommended_percentage: null },
       ],
     })
@@ -28,9 +28,10 @@ describe('RecommendationsPage', () => {
     const table = await screen.findByRole('table', { name: 'المقررات التالية' })
     const [, first, second] = within(table).getAllByRole('row')
     const cells = (row: HTMLElement) => within(row).getAllByRole('cell').map((cell) => cell.textContent)
-    expect(cells(first)).toEqual(['1', 'RQ39', 'خوارزميات', 'الفصل الثالث', '3', '5', '85.7%'])
-    expect(cells(second).slice(5)).toEqual(['—', '—'])
+    expect(cells(first)).toEqual(['1', 'RQ39', 'خوارزميات', 'الفصل الثالث', '3', 'أساسي', '85.7%'])
+    expect(cells(second).slice(5)).toEqual(['—غير مرتبط', '—'])
     expect(screen.getByText('18 ساعة')).toBeInTheDocument()
+    expect(screen.queryByText(/لا يؤثر هذا المعيار/)).not.toBeInTheDocument()
     expect(getRecommendations).toHaveBeenCalledWith('regular')
   })
 

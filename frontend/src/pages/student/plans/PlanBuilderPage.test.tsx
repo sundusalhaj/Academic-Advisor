@@ -13,7 +13,7 @@ const courses: Recommendations['courses'] = [
   makeCourse(2, 3, 4, 'شبكات'),
   makeCourse(8, 4, 3, 'إحصاء'),
   makeCourse(1, 4, 2, 'مهارات التواصل'),
-].map((course) => ({ course, relevance_level: null, recommended_percentage: null }))
+].map((course, index) => ({ course, relevance_level: index === 0 ? 2 : null, recommended_percentage: null }))
 
 const renderPage = (path = '/plans/new') =>
   renderRoutes(
@@ -43,6 +43,7 @@ describe('PlanBuilderPage', () => {
     expect(course('إحصاء')).not.toBeChecked()
     expect(course('مهارات التواصل')).toBeChecked()
     expect(screen.getByText('مجموع الساعات: 10 من 10')).toBeInTheDocument()
+    expect(course('خوارزميات').closest('tr')).toHaveTextContent('مهم')
   })
 
   it('does not allow a selection over the limit', async () => {

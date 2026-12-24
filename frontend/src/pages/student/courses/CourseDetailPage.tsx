@@ -1,23 +1,17 @@
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { parseApiError } from '../../../api/errors'
 import type { Course, CourseDetail, CourseStatus, Difficulty, EvaluationStats, LearningResource } from '../../../api/types'
 import { CourseCode, CourseStatusBadge } from '../../../components/CourseStatusBadge'
 import { QueryError } from '../../../components/QueryError'
+import { RelevanceBadge } from '../../../components/RelevanceBadge'
+import { ResourceList } from '../../../components/ResourceList'
 import { Badge, buttonClasses, Card, CardHeader, EmptyState, PageHeader, Skeleton } from '../../../components/ui'
 import { indexByCourse } from '../../../lib/courses'
 import { formatCount, formatHourCount, formatPercent, formatSemester } from '../../../lib/format'
 import { useCourse } from '../../../queries/catalog'
 import { useStudentCourses } from '../../../queries/student'
-
-const resourceTypeLabels: Record<string, string> = {
-  video: 'فيديو',
-  course: 'دورة تدريبية',
-  article: 'مقال',
-  book: 'كتاب',
-  documentation: 'توثيق رسمي',
-}
 
 const difficultyLabels: Record<Difficulty, string> = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' }
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
@@ -138,15 +132,13 @@ export function CourseDetailPage() {
           </Card>
 
           <Card>
-            <CardHeader title="المسارات المهنية المرتبطة" />
+            <CardHeader title="المسارات المهنية المرتبطة" description="مدى أهمية المقرر لكل مسار." />
             {data.career_paths.length > 0 ? (
               <ul className="divide-y divide-gray-100">
                 {data.career_paths.map((path) => (
                   <li key={path.id} className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px]">
                     <span className="text-gray-800">{path.name}</span>
-                    <span className="shrink-0 text-xs text-gray-500">
-                      درجة الارتباط <span className="font-semibold text-gray-900 tabular-nums">{path.relevance_level}</span>
-                    </span>
+                    <RelevanceBadge level={path.relevance_level} />
                   </li>
                 ))}
               </ul>
@@ -256,28 +248,7 @@ function ResourcesPanel({ resources }: { resources: LearningResource[] }) {
     <Card>
       <CardHeader title="مصادر التعلم" />
       {resources.length > 0 ? (
-        <ul className="divide-y divide-gray-100">
-          {resources.map((resource) => (
-            <li key={resource.id} className="flex items-start gap-3 px-5 py-3 text-[13px]">
-              <Badge className="mt-0.5 shrink-0">
-                {resourceTypeLabels[resource.resource_type] ?? resource.resource_type}
-              </Badge>
-              <div className="min-w-0">
-                <a
-                  href={resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-primary-700 hover:underline"
-                >
-                  <span dir="auto">{resource.title}</span>
-                  <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="sr-only">(يفتح في نافذة جديدة)</span>
-                </a>
-                {resource.description && <p className="mt-0.5 text-gray-600">{resource.description}</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ResourceList resources={resources} />
       ) : (
         <PanelEmpty>لا توجد مصادر تعلم مرتبطة بهذا المقرر بعد.</PanelEmpty>
       )}

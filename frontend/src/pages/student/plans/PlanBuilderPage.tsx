@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router'
 import { parseApiError } from '../../../api/errors'
 import type { Course, CreatePlanPayload, RecommendedCourse, Term } from '../../../api/types'
 import { CourseCode } from '../../../components/CourseStatusBadge'
+import { RelevanceBadge } from '../../../components/RelevanceBadge'
 import {
   Alert,
   Button,
@@ -27,9 +28,9 @@ import { useTermParam } from '../../../lib/use-term-param'
 import { useCreatePlan, useRecommendations } from '../../../queries/plans'
 import {
   NoEligibleCourses,
-  OptionalValue,
   RecommendationsError,
   RecommendationsSkeleton,
+  RecommendedPercentage,
 } from '../recommendations/RecommendationsState'
 import { canAdd, resolveSelection, toggleCourse } from './plan-selection'
 
@@ -285,10 +286,10 @@ function SelectionTable({ items, selected, limit, disabled, onToggle }: Selectio
               <Td className="whitespace-nowrap">{formatSemester(course.semester_number)}</Td>
               <Td numeric>{course.credit_hours}</Td>
               <Td numeric>
-                <OptionalValue value={relevance_level} />
+                <RelevanceBadge level={relevance_level} />
               </Td>
               <Td numeric>
-                <OptionalValue value={recommended_percentage} percent />
+                <RecommendedPercentage value={recommended_percentage} />
               </Td>
               <Td id={`${inputId}-note`} className="text-xs whitespace-nowrap text-gray-500">
                 {blocked && 'يتجاوز الحد الأعلى'}

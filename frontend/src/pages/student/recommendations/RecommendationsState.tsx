@@ -106,7 +106,7 @@ export function RecommendationsSkeleton() {
   )
 }
 
-export function OptionalValue({ value, percent }: { value: number | null; percent?: boolean }) {
+export function RecommendedPercentage({ value }: { value: number | null }) {
   if (value === null) return <span className="text-gray-400">—</span>
-  return percent ? formatPercent(value) : value
+  return formatPercent(value)
 }

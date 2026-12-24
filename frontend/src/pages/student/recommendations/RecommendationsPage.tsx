@@ -2,13 +2,19 @@ import { Link, useNavigate } from 'react-router'
 import type { Recommendations } from '../../../api/types'
 import { useAuth } from '../../../auth/auth-context'
 import { CourseCode } from '../../../components/CourseStatusBadge'
+import { RelevanceBadge } from '../../../components/RelevanceBadge'
 import { buttonClasses, Card, CardHeader, PageHeader, SegmentedControl, Table, Td, Th } from '../../../components/ui'
 import { sumCreditHours } from '../../../lib/courses'
 import { formatHourCount, formatSemester } from '../../../lib/format'
 import { termOptions } from '../../../lib/terms'
 import { useTermParam } from '../../../lib/use-term-param'
 import { useRecommendations } from '../../../queries/plans'
-import { NoEligibleCourses, OptionalValue, RecommendationsError, RecommendationsSkeleton } from './RecommendationsState'
+import {
+  NoEligibleCourses,
+  RecommendationsError,
+  RecommendationsSkeleton,
+  RecommendedPercentage,
+} from './RecommendationsState'
 
 export function RecommendationsPage() {
   const [term, setTerm] = useTermParam()
@@ -114,10 +120,10 @@ function RecommendationsTable({ courses }: { courses: Recommendations['courses']
             <Td className="whitespace-nowrap">{formatSemester(course.semester_number)}</Td>
             <Td numeric>{course.credit_hours}</Td>
             <Td numeric>
-              <OptionalValue value={relevance_level} />
+              <RelevanceBadge level={relevance_level} />
             </Td>
             <Td numeric>
-              <OptionalValue value={recommended_percentage} percent />
+              <RecommendedPercentage value={recommended_percentage} />
             </Td>
           </tr>
         ))}
@@ -146,8 +152,8 @@ function OrderExplanation() {
       <ol className="list-decimal space-y-1 py-4 ps-10 pe-5 text-[13px] leading-relaxed text-gray-700">
         <li>مقررات الفصول الأدنى في الخطة الدراسية أولاً.</li>
         <li>
-          عند التساوي، الأكثر ارتباطاً بمسارك المهني
-          {careerPath ? ` «${careerPath.name}».` : '. لم يُحدَّد لك مسار مهني بعد، لذلك لا يؤثر هذا المعيار حالياً.'}
+          عند التساوي، الأكثر ارتباطاً بمسارك المهني{careerPath ? ` «${careerPath.name}»` : ''}: الأساسي، ثم المهم، ثم
+          المفيد.
         </li>
         <li>ثم الأعلى في نسبة الطلاب الذين يوصون به ممن قيّموه، ثم حسب رمز المقرر.</li>
       </ol>

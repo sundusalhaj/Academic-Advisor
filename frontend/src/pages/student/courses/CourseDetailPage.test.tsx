@@ -78,7 +78,7 @@ describe('CourseDetailPage', () => {
     expect(link).toHaveAttribute('href', 'https://example.com/java')
     expect(link).toHaveAttribute('target', '_blank')
     expect(screen.getByText('كتاب')).toBeInTheDocument()
-    expect(screen.getByText('مطوّر تطبيقات خلفية')).toBeInTheDocument()
+    expect(screen.getByText('مطوّر تطبيقات خلفية').closest('li')).toHaveTextContent('أساسي')
     expect(screen.getByText('بناءً على 14 تقييماً.')).toBeInTheDocument()
     expect(screen.getByText('57.1%')).toBeInTheDocument()
     expect(screen.getByText('85.7%')).toBeInTheDocument()
