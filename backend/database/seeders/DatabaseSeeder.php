@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             CoursePrerequisiteSeeder::class,
             SkillSeeder::class,
             CareerPathSeeder::class,
+            LearningResourceSeeder::class,
         ]);
     }
 }
