@@ -69,7 +69,7 @@ export function RecommendationsPage() {
 function RecommendationsTable({ courses }: { courses: Recommendations['courses'] }) {
   const navigate = useNavigate()
   return (
-    <Table className="min-w-[760px]" aria-label="المقررات التالية">
+    <Table className="min-w-[860px]" aria-label="المقررات التالية">
       <thead>
         <tr>
           <Th numeric className="w-16">

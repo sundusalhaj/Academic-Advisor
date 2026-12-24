@@ -226,7 +226,7 @@ function SelectionTable({ items, selected, limit, disabled, onToggle }: Selectio
   const selectedIds = new Set(selected.map((course) => course.id))
 
   return (
-    <Table className="min-w-[820px]" aria-label="المقررات المتاحة للخطة">
+    <Table className="min-w-[940px]" aria-label="المقررات المتاحة للخطة">
       <thead>
         <tr>
           <Th className="w-10 pe-0">

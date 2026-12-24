@@ -103,7 +103,7 @@ function PlanDetails({ plan }: { plan: StudyPlan }) {
       )}
 
       <div className="grid items-start gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="min-w-0 lg:col-span-2">
           <CardHeader title="مقررات الخطة" />
           <Table className="min-w-[520px]" aria-label="مقررات الخطة">
             <thead>
