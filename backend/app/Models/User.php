@@ -22,6 +22,8 @@ class User extends Authenticatable
 
     public const STATUS_REJECTED = 'rejected';
 
+    public const STATUSES = [self::STATUS_PENDING, self::STATUS_APPROVED, self::STATUS_REJECTED];
+
     public const UPDATED_AT = null;
 
     protected $table = 'user_account';

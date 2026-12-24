@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CareerPathController;
 use App\Http\Controllers\Api\CourseController;
@@ -53,4 +54,10 @@ Route::middleware(['auth:sanctum', 'role:student', 'approved'])->prefix('student
     Route::post('plans', [PlanController::class, 'store']);
     Route::get('plans/{plan}', [PlanController::class, 'show'])->whereNumber('plan');
     Route::delete('plans/{plan}', [PlanController::class, 'destroy'])->whereNumber('plan');
+});
+
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('students', [AdminStudentController::class, 'index']);
+    Route::post('students/{student}/approve', [AdminStudentController::class, 'approve'])->whereNumber('student');
+    Route::post('students/{student}/reject', [AdminStudentController::class, 'reject'])->whereNumber('student');
 });
